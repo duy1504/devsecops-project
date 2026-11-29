@@ -60,6 +60,8 @@ ENTRYPOINT ["/home/app/podinfo", "--port=9898", "--ui-path=/home/app/ui"]
 
 Các lựa chọn và lý do:
 
+*Bảng 4.1. Các lựa chọn trong Dockerfile.*
+
 | Lựa chọn | Lý do |
 |---|---|
 | Multi-stage, runtime `distroless/static` | Image cuối không có shell, trình quản lý gói hay công cụ build, nên bề mặt tấn công và số CVE nhỏ |
@@ -113,6 +115,8 @@ Chữ ký được lưu trong ECR dưới dạng OCI referrer: một artifact c�
 
 ### 4.3.4. Ma trận quyền IAM
 
+*Bảng 4.2. Ma trận quyền IAM.*
+
 | Danh tính | Cách xác thực | Quyền (inline policy) | Không có |
 |---|---|---|---|
 | Quản trị lab | SSO, phiên 8 giờ | `AdministratorAccess` (chỉ dùng trên máy lab) | Không dùng trong CI |
@@ -163,6 +167,8 @@ Trust policy chỉ chấp nhận token của nhánh `main`. Job chạy trên pul
 
 ### 4.4.1. Cấu trúc
 
+*Bảng 4.3. Job chạy theo sự kiện.*
+
 | Sự kiện | Job chạy |
 |---|---|
 | `pull_request` | `verify` + `policy-test`. Không phát hành |
@@ -176,6 +182,8 @@ Nguyên tắc áp dụng trong `.github/workflows/ci-cd.yml`:
 - Không có `continue-on-error` hay `|| true` ở gate. Các bước upload báo cáo dùng `if: always()`; các bước phát hành thì không.
 
 ### 4.4.2. Job `verify`
+
+*Bảng 4.4. Các bước của job `verify`.*
 
 | Bước | Thực hiện | Khi không đạt |
 |---|---|---|
@@ -269,6 +277,8 @@ Kyverno 1.20.0 đã phát hành trong thời gian làm đồ án (11/11/2026), n
 
 Trên cụm có ba nhu cầu truy cập AWS khác nhau, và đồ án tách chúng ra để mỗi danh tính chỉ có đúng quyền cần thiết:
 
+*Bảng 4.5. Ba đường xác thực trên cụm kind.*
+
 | Đường | Mục đích | Trên kind |
 |---|---|---|
 | GitHub Actions → AWS | Push image, kích hoạt ký | OIDC → role publisher |
@@ -277,7 +287,7 @@ Trên cụm có ba nhu cầu truy cập AWS khác nhau, và đồ án tách chú
 
 ![Hình 4.1. Ba đường xác thực](figures/hinh-4-1-xac-thuc.svg)
 
-*Hình 4.1. Ba đường xác thực tới AWS: mỗi thành phần một danh tính, chỉ đủ quyền cho đúng việc của nó.*
+*Hình 4.1. Ba đường xác thực tới AWS.*
 
 `scripts/refresh-lab-credentials.sh` làm mới cả hai đường trên cụm:
 - assume role verifier (phiên ≤ 1 giờ, do role chaining từ phiên SSO);
@@ -411,6 +421,8 @@ Ba thiết lập chính của Policy 2:
 
 ## 4.7. Các script hỗ trợ
 
+*Bảng 4.6. Các script hỗ trợ.*
+
 | Script | Chức năng | Môi trường |
 |---|---|---|
 | `install-tools.sh` | Cài công cụ vào `~/.local`, kiểm SHA-256 | WSL |
@@ -430,6 +442,8 @@ Ba thiết lập chính của Policy 2:
 Các script thu bằng chứng đều che account ID (`<ACCOUNT_ID>`) và lọc chuỗi giống JWT trước khi ghi file.
 
 ## 4.8. Khó khăn và giải pháp
+
+*Bảng 4.7. Khó khăn và giải pháp.*
 
 | # | Vấn đề | Nguyên nhân | Giải pháp | Bài học |
 |---|---|---|---|---|

@@ -8,6 +8,8 @@
 
 ### 6.1.1. Đối chiếu với kết quả dự kiến của đề cương
 
+*Bảng 6.1. Đối chiếu với kết quả dự kiến của đề cương.*
+
 | Kết quả dự kiến (đề cương) | Kết quả đạt được | Bằng chứng |
 |---|---|---|
 | Hoàn thiện quy trình từ mã nguồn, kiểm tra bảo mật, build, lưu trữ đến triển khai trên Kubernetes | Đạt. Một commit trên `main` đi qua `verify` → `publish` → ECR + chữ ký → `deploy.sh` → admission → 2 Pod `Running` đúng digest, không build lại, không ký thủ công | TC01 (run 45798939183) |
@@ -53,6 +55,8 @@ Chi phí thời gian của các kiểm soát nhỏ: các bước quét chiếm d
 ## 6.3. Hướng phát triển
 
 Các hướng phát triển, xếp theo mức độ bổ sung trực tiếp cho hạn chế ở trên:
+
+*Bảng 6.2. Hướng phát triển.*
 
 | # | Hướng phát triển | Giải quyết hạn chế |
 |---|---|---|

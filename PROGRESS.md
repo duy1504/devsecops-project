@@ -21,10 +21,11 @@
 **Việc còn lại:**
 1. **Người dùng:**
    - Điền chỗ tô vàng: bìa Word (trường, khoa, GVHD, họ tên/MSSV, lớp, địa điểm/tháng) và slide 1 (họ tên, MSSV, ngày bảo vệ).
-   - Chụp **Hình 5.1–5.5** (run TC02, TC03, TC01 trên Actions; ECR console image + chữ ký; `demo.sh tc01`), chèn vào 5 chỗ `[CHÈN ẢNH CHỤP]` trong Word, rồi Update mục lục. Ảnh chụp phải che account ID.
+   - Chụp **Hình 5.1–5.5** (run TC02, TC03, TC01 trên Actions; ECR console image + chữ ký; `demo.sh tc01`), chèn vào 5 chỗ tô vàng `[Chèn ảnh: …]` trong Word (ngay trên tên Hình 5.1–5.5), rồi Ctrl+A, F9 để cập nhật Mục lục, Danh mục bảng, Danh mục hình. Ảnh chụp phải che account ID.
    - Mở trang CISA [9] bằng trình duyệt để xác nhận liên kết (trang chặn truy cập tự động).
    - Tập demo trọn 15 phút có bấm giờ; quay video dự phòng.
-   - Cho biết mẫu trình bày của môn (nếu có) và hạn nộp.
+   - Cho biết mẫu trình bày của môn (nếu có) và hạn nộp. Viết Lời cảm ơn nếu môn yêu cầu (chưa có trong Word).
+   - Ôn câu hỏi bảo vệ: `docs/report/chuan-bi-bao-ve.md` (đã tách khỏi Phụ lục B, không đưa vào Word).
 2. **Agent (khi có môi trường):** thử dựng lại cụm kind từ đầu theo Phụ lục A (KQ7 — hiện ghi "chưa chạy lại trọn một lượt").
 3. **Sát ngày bảo vệ:** kiểm lại fixture TC03 theo DB Trivy mới (`demo/commands.md`); `refresh-lab-credentials.sh` sát giờ; `preflight.sh` phải ĐẠT.
 4. **Sau bảo vệ:** thu dọn AWS (kế hoạch mục 17, Phụ lục A.10).
@@ -222,5 +223,6 @@ Các điểm kế hoạch ghi là "mẫu, cần đối chiếu":
 | 28/11/2026 | **Báo cáo Word** `docs/report/word/bao-cao-do-an.docx` (85 trang, A4, Times New Roman 13, giãn 1,5, lề 3/2/2/2 cm): bìa, mục lục (Word cập nhật số trang), danh mục viết tắt, Ch.1–6, tài liệu tham khảo, Phụ lục A, B; Hình 3.1/3.2/4.1 trên trang ngang. Dựng bằng `build-report.js` từ các file .md (bỏ ghi chú biên tập). Kiểm: `validate.py` đạt, xuất PDF qua Word, soát 85 trang, sửa 7 lỗi (hình quá nhỏ, liên kết thô, căn đều giãn chữ ở TLTK, số trang, tab bìa…). Chỗ cần điền (tô vàng): trường, khoa, GVHD, họ tên/MSSV, lớp, địa điểm/thời gian; 5 chỗ chèn ảnh Hình 5.1–5.5. |
 | 28/11/2026 | Dừng phiên theo yêu cầu người dùng. Viết lại điểm dừng 28/11 (việc còn lại, cách dựng lại Word/slide, trạng thái AWS/máy). Tắt Docker Desktop + WSL. |
 | 30/11/2026 | Rà soát Word + slide (nội dung, hình, văn phong). Bỏ ghi chú nội bộ lọt vào bản nộp (link [9] cần kiểm, "việc cần làm trước khi nộp", tham chiếu "kế hoạch mục …", đường dẫn `docs/report/…`); giảm in đậm giữa câu (chỉ giữ nhãn đầu mục), bỏ gạch dài và các câu sáo; bỏ bảng sự cố trùng ở Ch.1 (giữ ở 2.2.1); thêm Bảng 5.1; sửa câu "không có bước nào làm tay trên console AWS" (Identity Center dựng bằng tay). Hình 3.1: nhãn "push" không bị đè, "lỗi" → "không đạt". Slide 5 dựng lại bằng hộp chữ (ảnh Hình 4.1 quá nhỏ khi chiếu); đổi tiêu đề slide 10, 11, 13, 14, 15. Word: trang đầu đánh số La Mã, nội dung bắt đầu trang 1. Dựng lại `.docx`/`.pptx` (bìa và ảnh 5.1–5.5 vẫn chờ người dùng). |
+| 30/11/2026 | Theo đề xuất rà soát: tách phần chuẩn bị + câu hỏi bảo vệ khỏi Phụ lục B sang `docs/report/chuan-bi-bao-ve.md` (Phụ lục B còn kịch bản + xử lý sự cố). Đặt tên cho mọi bảng (47 bảng, tên đặt trên bảng), rút gọn tên hình; tách chỗ chờ ảnh thành 5 hình riêng có tên Hình 5.1–5.5. Word thêm Danh mục bảng, Danh mục hình (style ChuThichBang/ChuThichHinh, Word tự lập), 89 trang. Slide 12 (truy vết) dựng bằng hộp chữ thay ảnh nhỏ. Slide 4 (kiến trúc) giữ ảnh. |
 
 <!-- Mẫu một dòng nhật ký: | dd/mm/yyyy | Giai đoạn · việc đã xong · bằng chứng (đường dẫn) · vấn đề còn mở | -->

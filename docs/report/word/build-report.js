@@ -6,7 +6,7 @@ const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell,
   WidthType, ShadingType, BorderStyle, ImageRun, PageBreak, Footer, Header, PageNumber,
-  TableOfContents, ExternalHyperlink, LevelFormat, TabStopType, VerticalAlign, PageOrientation, NumberFormat,
+  TableOfContents, ExternalHyperlink, LevelFormat, TabStopType, VerticalAlign, PageOrientation, NumberFormat, StyleLevel,
 } = require("docx");
 
 const REPORT = path.join(__dirname, "..");
@@ -65,12 +65,15 @@ function linkify(text, base) {
 const para = (children, o = {}) => new Paragraph({ children, spacing: { line: LINE, after: 120 }, alignment: AlignmentType.JUSTIFIED, ...o });
 // đoạn có URL dài: căn trái (căn đều làm giãn khoảng trắng vì URL không ngắt được)
 function bodyPara(text) { return para(linkify(text, { size: BODY }), /https?:\/\//.test(text) ? { alignment: AlignmentType.LEFT } : {}); }
+// Tên bảng đặt trên bảng, tên hình đặt dưới hình; hai style riêng để Word lập Danh mục bảng/hình
 function caption(text) {
-  return new Paragraph({ children: inline(text, { size: SMALL, italics: true }), alignment: AlignmentType.CENTER, spacing: { before: 60, after: 200 }, keepLines: true });
+  const bang = /^Bảng /.test(text);
+  return new Paragraph({ style: bang ? "ChuThichBang" : "ChuThichHinh", children: inline(text, { size: SMALL, italics: true }),
+    alignment: AlignmentType.CENTER, spacing: bang ? { before: 160, after: 80 } : { before: 60, after: 200 }, keepLines: true, keepNext: bang });
 }
 function placeholder(text) {
   return new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 120, after: 200 },
-    children: [new TextRun({ text, font: FONT, size: SMALL, italics: true, highlight: "yellow" })] });
+    children: [new TextRun({ text: text.replace(/`/g, ""), font: FONT, size: SMALL, italics: true, highlight: "yellow" })] });
 }
 function note(lines) {
   return lines.map((t, i) => new Paragraph({
@@ -200,13 +203,13 @@ function convert(file) {
       const kids = [image(img[2], img[1])];
       i++;
       while (i < src.length && !src[i].trim()) i++;
-      if (i < src.length && /^\*(Hình|Bảng) \d/.test(src[i].trim())) { kids.push(caption(src[i].trim().replace(/^\*|\*$/g, ""))); i++; }
+      if (i < src.length && /^\*(Hình|Bảng) [0-9A-Z]+\.\d/.test(src[i].trim())) { kids.push(caption(src[i].trim().replace(/^\*|\*$/g, ""))); i++; }
       out.push({ landscape: kids });
       continue;
     }
     // Chú thích hình/bảng và chỗ chờ ảnh chụp
-    if (/^\*\(Hình [^)]*\)\*\s*$/.test(line.trim()) || /^\*\(Hình/.test(line.trim())) { out.push(placeholder(line.trim().replace(/^\*|\*$/g, "") + " — [CHÈN ẢNH CHỤP]")); i++; continue; }
-    if (/^\*(Hình|Bảng) \d/.test(line.trim())) { out.push(caption(line.trim().replace(/^\*|\*$/g, ""))); i++; continue; }
+    if (/^\*\((Hình|Chèn ảnh)/.test(line.trim())) { out.push(placeholder("[" + line.trim().replace(/^\*\(|\)\*$/g, "") + "]")); i++; continue; }
+    if (/^\*(Hình|Bảng) [0-9A-Z]+\.\d/.test(line.trim())) { out.push(caption(line.trim().replace(/^\*|\*$/g, ""))); i++; continue; }
     // Danh sách
     if (isList(line)) {
       const startNum = /^\s*\d+\. /.test(line);
@@ -298,6 +301,12 @@ const front = [
   new Paragraph({ children: [new PageBreak()] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 300 }, children: [tr("DANH MỤC TỪ VIẾT TẮT", { bold: true, size: 32, color: NAVY })] }),
   abbrTable(),
+  new Paragraph({ children: [new PageBreak()] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 300 }, children: [tr("DANH MỤC BẢNG", { bold: true, size: 32, color: NAVY })] }),
+  new TableOfContents("Danh mục bảng", { hyperlink: true, stylesWithLevels: [new StyleLevel("ChuThichBang", 1)] }),
+  new Paragraph({ children: [new PageBreak()] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 300 }, children: [tr("DANH MỤC HÌNH", { bold: true, size: 32, color: NAVY })] }),
+  new TableOfContents("Danh mục hình", { hyperlink: true, stylesWithLevels: [new StyleLevel("ChuThichHinh", 1)] }),
 ];
 // Phần đầu (mục lục, viết tắt) đánh số La Mã; nội dung chính bắt đầu từ trang 1
 const mainSections = [{ properties: { page: { ...PAGE, pageNumbers: { start: 1, formatType: NumberFormat.LOWER_ROMAN } } }, headers: header(), footers: footer(), children: front }];
@@ -327,6 +336,10 @@ const doc = new Document({
         run: { font: FONT, size: 28, bold: true, color: NAVY }, paragraph: { spacing: { before: 300, after: 120 }, keepNext: true, outlineLevel: 1 } },
       { id: "Heading3", name: "Heading 3", basedOn: "Normal", next: "Normal", quickFormat: true,
         run: { font: FONT, size: 26, bold: true, italics: true, color: NAVY }, paragraph: { spacing: { before: 200, after: 100 }, keepNext: true, outlineLevel: 2 } },
+      { id: "ChuThichBang", name: "ChuThichBang", basedOn: "Normal", next: "Normal", run: { font: FONT, size: SMALL, italics: true },
+        paragraph: { alignment: AlignmentType.CENTER } },
+      { id: "ChuThichHinh", name: "ChuThichHinh", basedOn: "Normal", next: "Normal", run: { font: FONT, size: SMALL, italics: true },
+        paragraph: { alignment: AlignmentType.CENTER } },
       { id: "Heading4", name: "Heading 4", basedOn: "Normal", next: "Normal", quickFormat: true,
         run: { font: FONT, size: 26, italics: true }, paragraph: { spacing: { before: 160, after: 80 }, keepNext: true, outlineLevel: 3 } },
     ],

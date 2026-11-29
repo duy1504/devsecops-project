@@ -85,6 +85,8 @@ Câu hỏi được trả lời bằng thực nghiệm: mỗi tình huống có 
 
 ## 1.7. Cấu trúc báo cáo
 
+*Bảng 1.1. Cấu trúc báo cáo.*
+
 | Chương | Nội dung |
 |---|---|
 | 1. Tổng quan | Bối cảnh, mục tiêu, câu hỏi nghiên cứu, phạm vi, phương pháp |
