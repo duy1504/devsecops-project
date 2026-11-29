@@ -3,48 +3,49 @@
 Đọc file này đầu mỗi phiên. Cập nhật khi xong một giai đoạn hoặc có thay đổi quan trọng (quy tắc trong `CLAUDE.md`).
 
 **Cập nhật lần cuối:** 30/11/2026
-**Trạng thái:** ✅ Lập kế hoạch · ✅ Giai đoạn 1 (podinfo, Dockerfile, test, scan local) · ✅ kind + Kyverno 1.19.2 + Policy 1 + RBAC/manifest · ✅ CI `verify` + `policy-test` + branch protection · ✅ AWS (SSO profile `devsecops`) · ✅ **Spike đạt 6.2** (bước 1–10, 20–26/11) · ✅ **Giai đoạn 2–4** (OIDC + `publish` + `deploy.sh`, TC01 trọn luồng, 26/11) · ✅ Đo đạc mục 12.5 · ✅ **TC01–TC10 đều Đạt** · ✅ **Báo cáo đủ** (Ch.1–6, Phụ lục A, B, tài liệu tham khảo, hình) · ✅ **Slide .pptx** · ✅ **Báo cáo Word** · ✅ `demo.sh` đã tập chạy (28/11)
+**Trạng thái:** ✅ Lập kế hoạch · ✅ Giai đoạn 1 (podinfo, Dockerfile, test, scan local) · ✅ kind + Kyverno 1.19.2 + Policy 1 + RBAC/manifest · ✅ CI `verify` + `policy-test` + branch protection · ✅ AWS (SSO profile `devsecops`) · ✅ **Spike đạt 6.2** (bước 1–10, 20–26/11) · ✅ **Giai đoạn 2–4** (OIDC + `publish` + `deploy.sh`, TC01 trọn luồng, 26/11) · ✅ Đo đạc mục 12.5 · ✅ **TC01–TC10 đều Đạt** · ✅ **Báo cáo đủ** (Ch.1–6, Phụ lục A, B, tài liệu tham khảo, hình) · ✅ **Slide .pptx** · ✅ **Báo cáo Word** · ✅ `demo.sh` đã tập chạy (28/11) · ✅ Rà soát Word + slide, danh mục bảng/hình (30/11)
 **Giai đoạn kế tiếp:** hoàn thiện để nộp và bảo vệ — xem danh sách "Việc còn lại" ngay dưới. **Chưa biết hạn nộp / ngày bảo vệ** — hỏi người dùng để xếp lịch.
 
-## ⏸ Điểm dừng (28/11/2026) — làm tiếp từ đây
+## ⏸ Điểm dừng (30/11/2026) — làm tiếp từ đây
 
 **Toàn bộ phần kỹ thuật và tài liệu đã xong ở dạng có thể nộp; còn lại là việc của người dùng và kiểm tra trước giờ bảo vệ.**
 
-**Đã làm ngày 28/11 (PR #22–#31, `main` = `bba99a4`, run `main` mới nhất 46122839130 xanh):**
-- Báo cáo: nháp Chương 4, 3, 1, 6; rà Chương 2 (thêm mục 2.7 bảo mật pipeline); Phụ lục A (dựng lại) + `README.md`; Phụ lục B (kịch bản demo, câu hỏi bảo vệ); `tai-lieu-tham-khao.md` (45 mục, liên kết kiểm HTTP 200, mọi mục đều được trích); cập nhật `docs/architecture.md` (hết trạng thái chờ).
-- Hình: `docs/report/figures/` — Hình 3.1 (kiến trúc), 3.2 (truy vết), 4.1 (ba đường xác thực), SVG + PNG 2x.
-- `scripts/demo.sh` (check/tc01/tc04/tc05/tc06/trace, che account ID) — **đã tập chạy trên cụm: 6/6 đúng** (`docs/evidence/demo-rehearsal/`).
-- Slide: `docs/report/slides/bao-ve-chuoi-cung-ung.pptx` (16 + 4 dự phòng, có speaker notes), dựng bằng `build-slides.js`.
-- Word: `docs/report/word/bao-cao-do-an.docx` (85 trang), dựng bằng `build-report.js` từ các file `.md`.
-- Sửa câu sai/thiếu căn cứ khi rà: "ghim SHA là cách duy nhất" (GitHub nay xếp workflow dependency lockfile cao hơn); câu suy luận về immutable subject ghi rõ là suy luận.
+**Đã làm ngày 30/11 (PR #33, #34, `main` = `d294095`, run `main` 46303831759 xanh):**
+- Rà soát Word + slide: bỏ ghi chú nội bộ lọt vào bản nộp, giảm in đậm giữa câu, bỏ gạch dài và câu sáo; sửa câu sai về thao tác tay trên console AWS; bỏ bảng sự cố trùng ở Ch.1.
+- Hình 3.1: nhãn "push" không bị đè, "lỗi" → "không đạt". Slide 5 và 12 dựng bằng hộp chữ thay ảnh nhỏ; đổi tiêu đề slide 10, 11, 13, 14, 15.
+- Đặt tên cho mọi bảng (47, đặt trên bảng); tách chỗ chờ ảnh thành Hình 5.1–5.5 riêng; Word thêm Danh mục bảng, Danh mục hình; trang đầu đánh số La Mã. Word 89 trang.
+- Tách chuẩn bị + câu hỏi bảo vệ khỏi Phụ lục B sang `docs/report/chuan-bi-bao-ve.md` (không đưa vào Word).
+
+**Đã làm ngày 28/11 (PR #22–#32):** nháp Ch.1–6, Phụ lục A, B, tài liệu tham khảo (45 mục), Hình 3.1, 3.2, 4.1, `scripts/demo.sh` (tập chạy 6/6 đúng), slide `.pptx` (16 + 4 dự phòng), Word `.docx`.
 
 **Việc còn lại:**
-1. **Người dùng:**
+1. **Người dùng (dự kiến 01/12):**
    - Điền chỗ tô vàng: bìa Word (trường, khoa, GVHD, họ tên/MSSV, lớp, địa điểm/tháng) và slide 1 (họ tên, MSSV, ngày bảo vệ).
-   - Chụp **Hình 5.1–5.5** (run TC02, TC03, TC01 trên Actions; ECR console image + chữ ký; `demo.sh tc01`), chèn vào 5 chỗ tô vàng `[Chèn ảnh: …]` trong Word (ngay trên tên Hình 5.1–5.5), rồi Ctrl+A, F9 để cập nhật Mục lục, Danh mục bảng, Danh mục hình. Ảnh chụp phải che account ID.
+   - Chụp **Hình 5.1–5.5** theo mô tả ở 5 dòng tô vàng `[Chèn ảnh: …]` trong Word (ngay trên tên hình), chèn ảnh, xóa dòng tô vàng, rồi Ctrl+A, F9 để cập nhật Mục lục, Danh mục bảng, Danh mục hình. Ảnh chụp phải che account ID.
    - Mở trang CISA [9] bằng trình duyệt để xác nhận liên kết (trang chặn truy cập tự động).
-   - Tập demo trọn 15 phút có bấm giờ; quay video dự phòng.
-   - Cho biết mẫu trình bày của môn (nếu có) và hạn nộp. Viết Lời cảm ơn nếu môn yêu cầu (chưa có trong Word).
-   - Ôn câu hỏi bảo vệ: `docs/report/chuan-bi-bao-ve.md` (đã tách khỏi Phụ lục B, không đưa vào Word).
-2. **Agent (khi có môi trường):** thử dựng lại cụm kind từ đầu theo Phụ lục A (KQ7 — hiện ghi "chưa chạy lại trọn một lượt").
+   - Viết Lời cảm ơn nếu môn yêu cầu (chưa có trong Word; agent không viết thay).
+   - Cho biết mẫu trình bày của môn (nếu có) và hạn nộp / ngày bảo vệ.
+   - Tập demo trọn 15 phút có bấm giờ; quay video dự phòng. Ôn câu hỏi: `docs/report/chuan-bi-bao-ve.md`.
+2. **Agent (khi người dùng bật môi trường):** thử dựng lại cụm kind từ đầu theo Phụ lục A (KQ7, hiện ghi "chưa chạy lại trọn một lượt"); kiểm ECR đã tự dọn về ≤ 10 image `sha-`. Nếu có mẫu của môn: chỉnh `build-report.js` theo mẫu.
 3. **Sát ngày bảo vệ:** kiểm lại fixture TC03 theo DB Trivy mới (`demo/commands.md`); `refresh-lab-credentials.sh` sát giờ; `preflight.sh` phải ĐẠT.
 4. **Sau bảo vệ:** thu dọn AWS (kế hoạch mục 17, Phụ lục A.10).
 5. Tùy chọn: gắn SBOM vào ECR bằng `oras attach`.
 
 **Lưu ý khi sửa tài liệu:**
-- Nguồn nội dung là các file `.md` trong `docs/report/`. Sửa ở đó rồi chạy lại `build-report.js` (cần `npm install docx`) / `build-slides.js` (cần `npm install pptxgenjs`, biến `PPTX_SKILL_DIR`). Chạy lại sẽ **ghi đè** file `.docx`/`.pptx` → nếu đã điền bìa/chèn ảnh trong Word thì lưu bản đó tên khác.
-- Thư viện `docx`, `pptxgenjs`, `python-pptx`, `pymupdf` chỉ cài tạm cho phiên 28/11 (scratchpad, `pip --user`) — cài lại khi cần.
+- Nguồn nội dung là các file `.md` trong `docs/report/`. Sửa ở đó rồi chạy lại `build-report.js` (cần `docx`) / `build-slides.js` (cần `pptxgenjs`, biến `PPTX_SKILL_DIR`); sau đó mở Word để cập nhật 3 danh mục (TOC). Chạy lại sẽ **ghi đè** `.docx`/`.pptx` → khi người dùng đã điền bìa/chèn ảnh thì bản đó phải lưu tên khác; sửa nội dung sau thời điểm đó thì sửa thẳng trong bản Word của người dùng hoặc báo người dùng trước.
+- Thư viện `docx`, `pptxgenjs` nằm ở scratchpad của phiên (có thể bị xóa); `python-pptx`, `pymupdf` cài bằng `pip --user`. Cài lại khi cần.
+- Hình SVG → PNG 2x: Edge headless `--force-device-scale-factor=2 --window-size=<rộng>,<cao>` theo kích thước SVG.
 
 **Bắt đầu phiên sau:**
 1. Việc tài liệu **không cần** Docker/AWS.
 2. Khi cần môi trường: mở Docker Desktop (lỗi `0x80072746` → tắt Docker Desktop, `wsl --shutdown`, mở lại) → cụm kind `devsecops` tự lên (Kyverno, extension, Policy 1 + 2, `app/podinfo` 2 replica) → WSL: `aws sso login --profile devsecops` → `bash scripts/refresh-lab-credentials.sh` (credential verifier ≤ 1 giờ) → `bash scripts/preflight.sh` phải ĐẠT → `bash scripts/demo.sh check`.
-3. Mỗi lần merge vào `main` chạy `publish` → thêm 1 image `sha-…` lên ECR (đúng thiết kế).
+3. Mỗi lần merge vào `main` chạy `publish` → thêm 1 image `sha-…` lên ECR (đúng thiết kế; 30/11 thêm 3 image từ PR #33–#35).
 
-**Trạng thái lúc dừng (28/11, ~07:50 UTC):**
-- AWS (không có tài nguyên tính phí theo giờ): ECR `podinfo` 38 mục ~223 MB (3 fixture, 16 image `sha-…`, 18 chữ ký). Lifecycle giữ 10 image `sha-` nhưng ECR áp **không đồng bộ** (thường trong 24 giờ) → phiên sau kiểm lại còn ≤ 10. 2 signing profile; signing configuration; OIDC provider; role `devsecops-publisher`, `devsecops-verifier`. Budget 15 USD.
-- GitHub: Secret `AWS_ACCOUNT_ID`, Variables `AWS_REGION`, `ECR_REPOSITORY`, `SIGNING_PROFILE_NAME`, `AWS_PUBLISH_ROLE_NAME`. Nhánh local chỉ còn `main` + 2 nhánh `backup/*` (chờ người dùng quyết định xóa).
-- Máy: đã tắt Docker Desktop + WSL. Ổ C: còn ~23 GB.
-- Credential verifier hết hạn 07:41 UTC → khi bật lại cụm, Pod **mới** trong `app`/`demo` bị chặn tới khi refresh (fail-closed, đúng thiết kế).
+**Trạng thái lúc dừng (30/11):**
+- AWS (không có tài nguyên tính phí theo giờ): ECR `podinfo` (3 fixture, image `sha-…`, chữ ký); lifecycle giữ 10 image `sha-` (áp không đồng bộ, chưa kiểm lại từ 28/11). 2 signing profile; signing configuration; OIDC provider; role `devsecops-publisher`, `devsecops-verifier`. Budget 15 USD.
+- GitHub: Secret `AWS_ACCOUNT_ID`, Variables `AWS_REGION`, `ECR_REPOSITORY`, `SIGNING_PROFILE_NAME`, `AWS_PUBLISH_ROLE_NAME`. Nhánh local: `main` + 2 nhánh `backup/*` (chờ người dùng quyết định xóa).
+- Máy: Docker Desktop + WSL tắt từ 28/11; Word/PowerPoint đã đóng. Ổ C: còn ~24 GB.
+- Credential verifier đã hết hạn → khi bật lại cụm, Pod **mới** trong `app`/`demo` bị chặn tới khi refresh (fail-closed, đúng thiết kế).
 
 ## Điểm dừng 26/11/2026 (tối) — ghi chép
 
@@ -224,5 +225,6 @@ Các điểm kế hoạch ghi là "mẫu, cần đối chiếu":
 | 28/11/2026 | Dừng phiên theo yêu cầu người dùng. Viết lại điểm dừng 28/11 (việc còn lại, cách dựng lại Word/slide, trạng thái AWS/máy). Tắt Docker Desktop + WSL. |
 | 30/11/2026 | Rà soát Word + slide (nội dung, hình, văn phong). Bỏ ghi chú nội bộ lọt vào bản nộp (link [9] cần kiểm, "việc cần làm trước khi nộp", tham chiếu "kế hoạch mục …", đường dẫn `docs/report/…`); giảm in đậm giữa câu (chỉ giữ nhãn đầu mục), bỏ gạch dài và các câu sáo; bỏ bảng sự cố trùng ở Ch.1 (giữ ở 2.2.1); thêm Bảng 5.1; sửa câu "không có bước nào làm tay trên console AWS" (Identity Center dựng bằng tay). Hình 3.1: nhãn "push" không bị đè, "lỗi" → "không đạt". Slide 5 dựng lại bằng hộp chữ (ảnh Hình 4.1 quá nhỏ khi chiếu); đổi tiêu đề slide 10, 11, 13, 14, 15. Word: trang đầu đánh số La Mã, nội dung bắt đầu trang 1. Dựng lại `.docx`/`.pptx` (bìa và ảnh 5.1–5.5 vẫn chờ người dùng). |
 | 30/11/2026 | Theo đề xuất rà soát: tách phần chuẩn bị + câu hỏi bảo vệ khỏi Phụ lục B sang `docs/report/chuan-bi-bao-ve.md` (Phụ lục B còn kịch bản + xử lý sự cố). Đặt tên cho mọi bảng (47 bảng, tên đặt trên bảng), rút gọn tên hình; tách chỗ chờ ảnh thành 5 hình riêng có tên Hình 5.1–5.5. Word thêm Danh mục bảng, Danh mục hình (style ChuThichBang/ChuThichHinh, Word tự lập), 89 trang. Slide 12 (truy vết) dựng bằng hộp chữ thay ảnh nhỏ. Slide 4 (kiến trúc) giữ ảnh. |
+| 30/11/2026 | Dừng phiên theo yêu cầu người dùng. Viết lại điểm dừng 30/11 (việc còn lại của người dùng cho 01/12, việc của agent khi có môi trường, lưu ý dựng lại Word/slide). Docker/WSL vẫn tắt; Word/PowerPoint đã đóng. |
 
 <!-- Mẫu một dòng nhật ký: | dd/mm/yyyy | Giai đoạn · việc đã xong · bằng chứng (đường dẫn) · vấn đề còn mở | -->
