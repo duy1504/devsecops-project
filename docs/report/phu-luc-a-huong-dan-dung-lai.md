@@ -6,6 +6,8 @@
 
 ## A.1. Yêu cầu
 
+*Bảng A.1. Yêu cầu môi trường.*
+
 | Thành phần | Yêu cầu |
 |---|---|
 | Máy | Windows 11 + WSL2 Ubuntu 24.04 (x86_64); RAM ≥ 16 GB; ổ đĩa trống ≥ 20 GB (Docker và build extension tốn chỗ) |
@@ -172,6 +174,8 @@ Nếu build extension cho ra image ID khác (build không tái lập từng byte
 
 ## A.7. Chạy lại các ca kiểm thử
 
+*Bảng A.2. Lệnh chạy lại các ca kiểm thử.*
+
 | Ca | Lệnh | Ghi chú |
 |---|---|---|
 | Test offline Policy 1 | `bash scripts/policy-test.sh` | Cũng chạy trong job `policy-test` |
@@ -197,6 +201,8 @@ bash scripts/preflight.sh                 # phải ĐẠT trước khi demo
 Credential verifier hết hạn thì mọi Pod mới trong `app` và `demo` bị chặn cho tới khi refresh. Đây là hành vi fail-closed đúng thiết kế, không phải lỗi. Pod đang chạy không bị ảnh hưởng.
 
 ## A.9. Sự cố thường gặp
+
+*Bảng A.3. Sự cố thường gặp khi dựng lại.*
 
 | Triệu chứng | Nguyên nhân | Cách xử lý |
 |---|---|---|

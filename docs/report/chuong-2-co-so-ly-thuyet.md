@@ -19,6 +19,8 @@ DevSecOps đưa kiểm soát bảo mật vào chính pipeline thay vì kiểm tr
 
 Chuỗi cung ứng phần mềm gồm mọi thành phần và bước tạo nên sản phẩm: mã nguồn, dependency, công cụ build, hệ thống CI, registry, cho tới môi trường triển khai. Kẻ tấn công có thể tấn công bất kỳ mắt xích nào thay vì tấn công trực tiếp ứng dụng. Một số sự cố tiêu biểu:
 
+*Bảng 2.1. Một số sự cố chuỗi cung ứng tiêu biểu.*
+
 | Sự cố | Mắt xích bị tấn công |
 |---|---|
 | SolarWinds (2020) [9] | Hệ thống build: mã độc được chèn vào bản cập nhật hợp lệ, có chữ ký của nhà cung cấp |
@@ -40,6 +42,8 @@ Mô hình mối đe dọa của đồ án giới hạn ở bốn tình huống t
 ## 2.3. Container image, registry, digest và OCI referrers
 
 Một container image theo chuẩn OCI [3] gồm *manifest*, *config* và các *layer*. Image đa kiến trúc còn có một *index* trỏ tới manifest của từng nền tảng. Mọi thành phần được định danh theo nội dung (*content-addressable*): digest là hàm băm (thường SHA-256) của nội dung. Đổi một byte thì digest đổi.
+
+*Bảng 2.2. So sánh tham chiếu image bằng tag và bằng digest.*
 
 | Tiêu chí | Tag (`podinfo:1.0`) | Digest (`podinfo@sha256:…`) |
 |---|---|---|
@@ -90,6 +94,8 @@ Chữ ký ràng buộc một digest cụ thể với một danh tính (người 
 
 ### 2.5.2. Notary Project / Notation và Sigstore / Cosign
 
+*Bảng 2.3. So sánh Notary Project (Notation) và Sigstore (Cosign).*
+
 | Tiêu chí | Notary Project (Notation) [7] | Sigstore (Cosign) [8] |
 |---|---|---|
 | Mô hình tin cậy | Chứng chỉ X.509 và trust store do bên xác minh cấu hình | Thường dùng ký "keyless": chứng chỉ ngắn hạn cấp theo danh tính OIDC (Fulcio), ghi vào nhật ký minh bạch (Rekor) |
@@ -122,6 +128,8 @@ Kubernetes còn có ValidatingAdmissionPolicy [24] viết bằng CEL, chạy nga
 Admission chỉ kiểm tra yêu cầu mới: Pod đã chạy không bị gỡ khi policy hay trạng thái chữ ký thay đổi.
 
 ### 2.6.2. Policy-as-code: Kyverno và OPA Gatekeeper
+
+*Bảng 2.4. So sánh Kyverno và OPA Gatekeeper.*
 
 | Tiêu chí | Kyverno | OPA Gatekeeper |
 |---|---|---|

@@ -11,12 +11,14 @@ Phương pháp:
 - Ma trận 10 ca kiểm thử (TC01–TC10): TC01 là luồng hợp lệ; TC02–TC05 ứng với bốn tình huống trong đề cương; TC06–TC10 là ca mở rộng nhằm thử các đường vòng (sai người ký, dùng tag thay digest, giấu image trong init container, verifier ngừng hoạt động, deployer vượt quyền).
 - Mỗi ca xác định trước lớp phải chặn và lý do mong đợi. Một ca chỉ "Đạt" khi bị chặn đúng lớp, đúng nguyên nhân. Ví dụ TC04 phải bị Policy 2 từ chối vì *không có chữ ký*, không phải vì sai nguồn hay lỗi kéo image.
 - Bằng chứng từ chối gồm bốn phần: stderr + exit code của lệnh, event Kubernetes, log của thành phần ra quyết định, và tên policy. Đồ án không dùng PolicyReport (sinh bất đồng bộ) hay trạng thái `ImagePullBackOff` (lỗi kéo image không chứng minh admission đã chặn).
-- Có đối chứng. Mỗi lượt thử admission đều kèm một yêu cầu hợp lệ phải được nhận, và một namespace ngoài phạm vi policy làm mốc. Fixture chữ ký được dựng sao cho chỉ khác đúng một yếu tố: cùng repository `podinfo`, khác trạng thái chữ ký (Bảng 5.2). Với `notation verify`, có thêm ca đối chứng "tạm tin profile B" để chứng minh TC06 bị chặn vì danh tính chứ không vì lý do khác.
+- Có đối chứng. Mỗi lượt thử admission đều kèm một yêu cầu hợp lệ phải được nhận, và một namespace ngoài phạm vi policy làm mốc. Fixture chữ ký được dựng sao cho chỉ khác đúng một yếu tố: cùng repository `podinfo`, khác trạng thái chữ ký (Bảng 5.3). Với `notation verify`, có thêm ca đối chứng "tạm tin profile B" để chứng minh TC06 bị chặn vì danh tính chứ không vì lý do khác.
 - Lặp lại các phép đo độ trễ (Policy 1: 3 lượt; Policy 2: 4 lượt; CI: toàn bộ run thành công có trong lịch sử), ghi min/trung bình/max.
 
 ## 5.2. Môi trường thực nghiệm
 
 ### 5.2.1. Hạ tầng
+
+*Bảng 5.1. Môi trường thực nghiệm.*
 
 | Thành phần | Cấu hình |
 |---|---|
@@ -28,13 +30,11 @@ Phương pháp:
 | Danh tính AWS | `devsecops-publisher` (GitHub OIDC, chỉ nhánh `main`); `devsecops-verifier` (chỉ đọc ECR + kiểm thu hồi, cho extension trên kind); quản trị lab qua IAM Identity Center |
 | Workload | podinfo 6.17.0 (Go), build từ source, image distroless chạy UID 65532 |
 
-*Bảng 5.1. Môi trường thực nghiệm.*
-
-*Bảng 5.1. Môi trường thực nghiệm.*
-
 Bộ phiên bản đầy đủ (kèm SHA-256 của công cụ, digest của image nền và commit của GitHub Actions) được chốt ngày 26/11/2026 trong `docs/versions.md` mục 4. Trạng thái môi trường được kiểm bằng `scripts/preflight.sh` (33/33 mục đạt).
 
 ### 5.2.2. Bộ công cụ trong pipeline
+
+*Bảng 5.2. Bộ công cụ trong pipeline.*
 
 | Công cụ | Phiên bản | Vai trò |
 |---|---|---|
@@ -50,13 +50,13 @@ Công cụ CLI được cài bằng binary ghim phiên bản và SHA-256; GitHub
 
 Ba image dùng cho các ca chữ ký đều nằm trong cùng repository `podinfo`. Nhờ đó, khác biệt duy nhất giữa chúng là trạng thái chữ ký.
 
+*Bảng 5.3. Fixture cho TC01, TC04, TC06.*
+
 | Ký hiệu | Tag | Cách tạo | Số chữ ký |
 |---|---|---|---|
 | `D_unsigned` | `unsigned-baseline` | Push trước khi bật signing rule | 0 |
 | `D_wrongsigner` | `wrong-signer-baseline` | Push trước khi bật rule, ký tay bằng profile B (`podinfo_wrong_signer`), không nằm trong trust policy | 1 (profile B) |
 | `D_signed` | `signed-baseline` | Push sau khi bật rule, Managed Signing tự ký | 1 (profile chính) |
-
-*Bảng 5.2. Fixture cho TC01, TC04, TC06.*
 
 Fixture không bao giờ được push lại hay gắn thêm tag: làm vậy sau khi bật signing rule sẽ khiến chúng bị ký thêm và hỏng đối chứng. Lifecycle policy chỉ chọn tag tiền tố `sha-`, nên không chạm tới fixture. Ngày 26/11, `preflight.sh` xác nhận số chữ ký vẫn là 0 / 1 (profile B) / 1.
 
@@ -65,6 +65,8 @@ Fixture cho TC03 là `demo/Dockerfile.vulnerable`. File này build podinfo như 
 ## 5.3. Kết quả theo ca kiểm thử
 
 ### 5.3.1. Tổng hợp
+
+*Bảng 5.4. Kết quả ma trận kiểm thử.*
 
 | Ca | Tình huống | Lớp chặn mong đợi | Kết quả thực tế | Kết luận |
 |---|---|---|---|---|
@@ -81,9 +83,7 @@ Fixture cho TC03 là `demo/Dockerfile.vulnerable`. File này build podinfo như 
 | Bổ sung | Push thẳng vào `main` | Branch protection | `GH006: Protected branch update failed`, exit 1 | Đạt |
 | Bổ sung | Xác minh bằng Notation CLI | Trust policy Notation | signed pass; unsigned, wrong-signer fail; đối chứng tin profile B → pass | Đạt |
 
-*Bảng 5.3. Kết quả ma trận kiểm thử (chi tiết từng ca: `docs/test-results.md` mục 2).*
-
-Cả 10 ca và 2 kiểm tra bổ sung đều đạt, và mỗi ca bị chặn đúng lớp, đúng nguyên nhân đã định trước.
+Chi tiết từng ca ghi trong `docs/test-results.md` (mục 2). Cả 10 ca và 2 kiểm tra bổ sung đều đạt, và mỗi ca bị chặn đúng lớp, đúng nguyên nhân đã định trước.
 
 ### 5.3.2. Lớp CI: TC02 và TC03
 
@@ -91,7 +91,13 @@ Cả 10 ca và 2 kiểm tra bổ sung đều đạt, và mỗi ca bị chặn đ
 
 **TC03 (CVE Critical).** PR #6 (run 44135534522) thay runtime bằng `alpine:3.14.0`. Gitleaks sạch; build, SBOM và scan chạy đủ; bước gate in `Critical vulnerabilities: 4` và trả exit 1. Các CVE gồm CVE-2021-36159 (`apk-tools`), CVE-2021-3711 (`libcrypto1.1`, `libssl1.1`) và CVE-2022-37434 (`zlib`). Run không sinh artifact `approved-image`, nên job `publish` không có gì để đẩy lên ECR. Check `Trivy` của Code Scanning vẫn "pass" ở run này: đó là kênh báo cáo, không phải gate. Vì vậy đồ án không đặt nó làm required check.
 
-*(Hình 5.1: run TC02 dừng ở Gitleaks; Hình 5.2: run TC03 dừng ở gate.)*
+*(Chèn ảnh: trang run 44134429165 trên GitHub Actions, job verify dừng ở bước Gitleaks)*
+
+*Hình 5.1. Run TC02: job verify dừng ở bước Gitleaks.*
+
+*(Chèn ảnh: run 44135534522, bước gate in "Critical vulnerabilities: 4")*
+
+*Hình 5.2. Run TC03: gate Trivy báo 4 lỗ hổng Critical.*
 
 ### 5.3.3. Lớp admission, kiểm nguồn image: TC05, TC07, TC08
 
@@ -110,6 +116,8 @@ Policy 1 còn được kiểm offline bằng Kyverno CLI trong job `policy-test`
 ### 5.3.4. Lớp admission, kiểm chữ ký: TC04, TC06 và đối chiếu Notation CLI
 
 Policy 2 (`ClusterPolicy` `verify-signer`, `failurePolicy: Fail`) gửi danh sách image của Pod tới extension. Extension tải chữ ký Notation từ ECR (OCI referrer), kiểm tra theo TrustPolicy `tp-supply-chain`: mức `strict`, trust store là root CA của AWS Signer, `trustedIdentities` chỉ chứa ARN của profile chính.
+
+*Bảng 5.5. Thông báo từ chối của TC04 và TC06.*
 
 | Ca | Image | Thông báo từ chối (trích stderr) |
 |---|---|---|
@@ -163,13 +171,25 @@ TC01 kiểm chiều ngược lại của các ca trên: các lớp kiểm soát 
 
 Không có bước nào build lại image hay ký thủ công. Image chạy trên cụm là chính artifact đã được test và scan trong `verify`, liên kết bằng chuỗi image ID → SHA-256 của `image.tar` → digest ECR.
 
-*(Hình 5.3: run 45798939183 với ba job xanh; Hình 5.4: image `sha-d1cd8dd72cd8-…` và chữ ký trên ECR console; Hình 5.5: `kubectl get pods` và `/version`.)*
+*(Chèn ảnh: run 45798939183 với ba job verify, policy-test, publish đều xanh)*
+
+*Hình 5.3. Run 45798939183 của TC01: ba job đều đạt.*
+
+*(Chèn ảnh: ECR console, image sha-d1cd8dd72cd8-… cùng chữ ký đi kèm; che account ID)*
+
+*Hình 5.4. Image phát hành và chữ ký Notation trên ECR console.*
+
+*(Chèn ảnh: terminal chạy demo.sh tc01, gồm kubectl get pods và /version)*
+
+*Hình 5.5. Pod chạy đúng digest phát hành và kết quả /version.*
 
 ## 5.4. Số liệu đo
 
 ### 5.4.1. Thời gian pipeline
 
 Số liệu từ toàn bộ run thành công trong lịch sử repo (`scripts/ci-metrics.sh`, độ phân giải 1 s):
+
+*Bảng 5.6. Thời gian các job CI (17–26/11/2026).*
 
 | Job / bước | n | min (s) | trung bình (s) | max (s) |
 |---|---|---|---|---|
@@ -185,13 +205,13 @@ Số liệu từ toàn bộ run thành công trong lịch sử repo (`scripts/ci
 | — Push lên ECR | 3 | 17 | 19,0 | 22 |
 | — Chờ ký (poll 5 s) | 3 | 1 | 5,7 | 8 |
 
-*Bảng 5.4. Thời gian các job CI (17–26/11/2026).*
-
 Các bước bảo mật trong `verify` (Gitleaks, SBOM, Trivy, gate) cộng lại trung bình khoảng 7,6 s, tức dưới 10% thời gian job. Phần lớn thời gian là build image. Trong `publish`, các bước kiểm toàn vẹn (tải artifact, checksum, so image ID) mất khoảng 3 s; phần còn lại chủ yếu là push layer. Giá trị max 235 s thuộc run đầu tiên, khi cache Go chưa tồn tại. Từ lúc tạo run tới khi image đã ký có trên ECR: 2 phút 14 giây ở run 45798939183.
 
 ### 5.4.2. Độ trễ ký của ECR Managed Signing
 
 Bước chờ ký trong CI phụ thuộc chu kỳ poll 5 s, nên đồ án đo trực tiếp bằng mốc thời gian của ECR (`scripts/signing-latency.sh`): `imagePushedAt` của artifact chữ ký trừ `imagePushedAt` của image, độ phân giải mili giây.
+
+*Bảng 5.7. Độ trễ ký của ECR Managed Signing.*
 
 | Image | Chữ ký có trên ECR sau |
 |---|---|
@@ -200,13 +220,13 @@ Bước chờ ký trong CI phụ thuộc chu kỳ poll 5 s, nên đồ án đo t
 | `sha-25847499904f-run-45800377707-1` | 2454 ms |
 | `sha-debc8f30999c-run-45801990148-1` | 1735 ms |
 
-*Bảng 5.5. Độ trễ ký (n = 4): min 1735 ms, trung bình 2216 ms, max 2509 ms.*
-
-Mỗi image có đúng một chữ ký, của `podinfo_signing_profile`; `signingTime` trong chữ ký nằm giữa hai mốc trên. Như vậy ký tự động chỉ thêm khoảng 2 s vào đường phát hành, và không cần lệnh ký hay khóa ký nào trong pipeline.
+Với n = 4, độ trễ trung bình là 2216 ms (nhỏ nhất 1735 ms, lớn nhất 2509 ms). Mỗi image có đúng một chữ ký, của `podinfo_signing_profile`; `signingTime` trong chữ ký nằm giữa hai mốc trên. Như vậy ký tự động chỉ thêm khoảng 2 s vào đường phát hành, và không cần lệnh ký hay khóa ký nào trong pipeline.
 
 ### 5.4.3. Độ trễ admission
 
 Độ trễ đo bằng thời gian end-to-end của lệnh `kubectl` (gồm khởi động client), nên chỉ dùng để so sánh tương đối giữa các ca. Namespace ngoài phạm vi policy dùng làm mốc.
+
+*Bảng 5.8. Độ trễ admission trên kind.*
 
 | Yêu cầu | Kết quả | Lượt | min (ms) | trung bình (ms) | max (ms) |
 |---|---|---|---|---|---|
@@ -217,9 +237,7 @@ Mỗi image có đúng một chữ ký, của `podinfo_signing_profile`; `signin
 | Policy 1 + 2: TC06 sai người ký | deny | 4 | 1028 | 1166 | 1269 |
 | TC09 extension tắt | deny | 4 | 210 | 291 | 405 |
 
-*Bảng 5.6. Độ trễ admission trên kind. Hàng Policy 1 gộp 9 phép đo của 3 ca × 3 lượt ngày 17/11.*
-
-Nhận xét:
+Hàng Policy 1 gộp 9 phép đo (3 ca × 3 lượt, ngày 17/11). Nhận xét:
 
 - Policy 1 (CEL, đánh giá ngay trong Kyverno) gần như không tăng độ trễ so với mốc.
 - Policy 2 thêm khoảng 1,5–2 s cho mỗi Pod hợp lệ, vì mỗi lần phải gọi extension → ECR (manifest, referrer, chữ ký) → AWS Signer.
@@ -230,6 +248,8 @@ Nhận xét:
 Với một Deployment 2 replica, độ trễ này cộng thêm vào thời gian tạo từng Pod. Đó là mức chấp nhận được cho triển khai, nhưng đáng cân nhắc khi autoscale nhanh (mục 5.6.3).
 
 ### 5.4.4. SBOM và lỗ hổng của workload
+
+*Bảng 5.9. SBOM và lỗ hổng của workload.*
 
 | Chỉ số | Giá trị (run 45801990148, Trivy DB 26/11/2026) |
 |---|---|
@@ -242,6 +262,8 @@ Kết quả không đổi so với lần quét ngày 16–17/11: trong 9–10 ng
 
 ## 5.5. Truy vết
 
+*Bảng 5.10. Chuỗi truy vết của TC01.*
+
 | Mắt xích | Liên kết bằng | Tự động / thủ công |
 |---|---|---|
 | Commit → run | `commit_sha`, `workflow_run_id`, `run_attempt` trong `verification.json` / `release.json` | Tự động |
@@ -250,8 +272,6 @@ Kết quả không đổi so với lần quét ngày 16–17/11: trong 9–10 ng
 | Image → chữ ký | `wait-signature.sh` đòi `COMPLETE` đúng profile; `release.json` ghi profile | Tự động |
 | `release.json` → Pod | `fetch-release.sh` → `deploy.sh` render đúng digest | Thủ công (2 lệnh trên máy có cụm kind) |
 | Pod → digest | `spec.image`, `status.imageID`; log extension `"verified": true` cho đúng digest | Kiểm tự động trong `deploy.sh` |
-
-*Bảng 5.7. Chuỗi truy vết của TC01.*
 
 Chiều ngược, từ một Pod đang chạy về mã nguồn, thực hiện được mà không cần cơ sở dữ liệu riêng:
 1. đọc digest của Pod;
@@ -264,6 +284,8 @@ Có hai giới hạn. Artifact trên GitHub chỉ được giữ 30 ngày, nên 
 ## 5.6. Phân tích và đánh giá
 
 ### 5.6.1. Trả lời câu hỏi nghiên cứu
+
+*Bảng 5.11. Trả lời câu hỏi nghiên cứu.*
 
 | Tình huống | Lớp phát hiện/ngăn | Bằng chứng | Đánh giá |
 |---|---|---|---|

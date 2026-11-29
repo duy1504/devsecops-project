@@ -363,8 +363,36 @@ pres.addSection({ title: "Kết quả" });
 }
 {
   const s = content("Kết quả", "Truy vết hai chiều từ Pod về commit", [0, 1, 2, 3, 4]);
-  s.addImage({ path: path.join(FIG, "hinh-3-2-truy-vet.png"), x: 0.6, y: 1.65, w: 12.13, h: 12.13 * 760 / 2700,
-    altText: "Chuỗi truy vết: commit, run, artifact, image trên ECR, chữ ký, Pod; release.json ghi các liên kết" });
+  // Dựng bằng hộp chữ (không dùng ảnh Hình 3.2) để chữ đủ lớn khi chiếu
+  s.addText("Chiều xuôi: pipeline nối các mắt xích (TC01, run 45798939183)", { x: 0.6, y: 1.5, w: 12.13, h: 0.35, fontSize: 14, bold: true, color: C.accent1, margin: 0, isTextBox: true });
+  const chainBoxes = [
+    ["Commit nguồn", "d1cd8dd72cd8\nqua PR + 2 check", C.background2],
+    ["Run CI (verify)", "test, Gitleaks,\ngate 0 Critical", C.background2],
+    ["Artifact đã kiểm", "image.tar (SHA-256)\nSBOM, báo cáo CVE", C.background2],
+    ["Image trên ECR", "sha256:8d0b9dd6…\ntag sha-d1cd8dd72cd8…", C.background1],
+    ["Chữ ký Notation", "podinfo_signing_profile\nCOMPLETE", C.background1],
+    ["Pod đang chạy", "spec.image = digest\nstatus.imageID khớp", C.background1],
+  ];
+  const cw = (12.13 - 5 * 0.28) / 6;
+  chainBoxes.forEach(([h, d, fill], i) => {
+    const x = 0.6 + i * (cw + 0.28);
+    s.addShape(S.roundRect, { x, y: 1.95, w: cw, h: 1.3, rectRadius: 0.08, fill: { color: fill },
+      line: { color: i === 5 ? C.accent4 : (i >= 3 ? C.accent2 : C.background2), width: 1.25 }, objectName: `truy-vet-${i + 1}` });
+    s.addText([
+      { text: h, options: { bold: true, fontSize: 15, color: i === 5 ? C.accent4 : C.text2, breakLine: true } },
+      { text: d, options: { fontSize: 12, color: C.text1 } },
+    ], { x: x + 0.06, y: 1.95, w: cw - 0.12, h: 1.3, align: "center", valign: "middle", margin: 0, isTextBox: true });
+    if (i < 5) arrow(s, x + cw + 0.03, 2.6, 0.22, 0, C.accent1);
+  });
+  card(s, 0.6, 3.4, 12.13, 0.75, C.background2, "release-json");
+  s.addText([
+    { text: "release.json (job publish ghi): ", options: { bold: true, color: C.text2 } },
+    { text: "commit_sha · workflow_run_id · image_tar_sha256 · sbom_sha256 · vulnerability_report_sha256 · image_digest · signing_profile_arn", options: { color: C.text1 } },
+  ], { x: 0.85, y: 3.4, w: 11.7, h: 0.75, fontSize: 13, valign: "middle", margin: 0, isTextBox: true });
+  s.addText([
+    { text: "Chiều ngược: ", options: { bold: true } },
+    { text: "digest của Pod → tag sha-<commit>-run-<id>-<attempt> trên ECR → trạng thái ký → run và commit → SBOM, báo cáo CVE (đối chiếu SHA-256 trong release.json)" },
+  ], { x: 0.6, y: 4.35, w: 12.13, h: 0.75, fontSize: 14, color: C.accent4, valign: "top", margin: 0, isTextBox: true });
   card(s, 0.6, 5.3, 12.13, 1.3, C.text2, "lenh-trace");
   s.addText("bash scripts/demo.sh trace", { x: 0.9, y: 5.42, w: 6, h: 0.45, fontSize: 18, bold: true, color: C.accent2, fontFace: "Courier New", margin: 0, isTextBox: true });
   s.addText("digest của Pod → tag sha-d1cd8dd72cd8-run-45798939183-1 → chữ ký COMPLETE → run, commit, SBOM",
@@ -444,7 +472,7 @@ pres.addSection({ title: "Kết luận" });
   ], { x: 0.8, y: 4.6, w: 11.7, h: 0.5, fontSize: 18, margin: 0, isTextBox: true });
   s.addText("Báo cáo: docs/report/  ·  Bằng chứng: docs/evidence/  ·  Kết quả: docs/test-results.md",
     { x: 0.8, y: 5.2, w: 11.7, h: 0.45, fontSize: 15, color: C.accent6, margin: 0, isTextBox: true });
-  s.addNotes("Câu hỏi thường gặp và câu trả lời: Phụ lục B mục B.4. Các slide sau là dự phòng, chỉ mở khi được hỏi.");
+  s.addNotes("Câu hỏi dự kiến và câu trả lời: docs/report/chuan-bi-bao-ve.md mục 2. Các slide sau là dự phòng, chỉ mở khi được hỏi.");
 }
 
 // ================= Dự phòng =================

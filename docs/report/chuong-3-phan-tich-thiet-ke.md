@@ -8,6 +8,8 @@
 
 Đề tài giới hạn mô hình mối đe dọa ở bốn tình huống trong đề cương. Mỗi tình huống ứng với một mắt xích của chuỗi cung ứng mà Chương 2 đã phân tích:
 
+*Bảng 3.1. Mô hình mối đe dọa của đồ án.*
+
 | Mã | Tình huống | Tác nhân / nguyên nhân điển hình | Mắt xích bị ảnh hưởng | Hậu quả nếu không chặn |
 |---|---|---|---|---|
 | T1 | Secret lọt vào mã nguồn | Lập trình viên vô ý commit khóa, token | Mã nguồn | Secret bị lộ vĩnh viễn trong lịch sử Git; kẻ tấn công dùng để truy cập hệ thống |
@@ -29,6 +31,8 @@ Yêu cầu thứ năm là truy vết: từ một Pod đang chạy phải lần n
 
 ### 3.2.1. Yêu cầu chức năng
 
+*Bảng 3.2. Yêu cầu chức năng và tiêu chí nghiệm thu.*
+
 | Mã | Yêu cầu | Tiêu chí nghiệm thu |
 |---|---|---|
 | KQ1 | Container hóa một workload mã nguồn mở | Chạy được trên Docker và Kubernetes, có test và health endpoint |
@@ -40,6 +44,8 @@ Yêu cầu thứ năm là truy vết: từ một Pod đang chạy phải lần n
 | KQ7 | Khả năng tái lập | Có cấu hình, bộ phiên bản, hướng dẫn dựng lại, bằng chứng và mô tả giới hạn |
 
 ### 3.2.2. Yêu cầu phi chức năng
+
+*Bảng 3.3. Yêu cầu phi chức năng.*
 
 | Nhóm | Yêu cầu | Hệ quả thiết kế |
 |---|---|---|
@@ -55,7 +61,7 @@ Yêu cầu thứ năm là truy vết: từ một Pod đang chạy phải lần n
 
 ![Hình 3.1. Kiến trúc và luồng tin cậy](figures/hinh-3-1-kien-truc.svg)
 
-*Hình 3.1. Kiến trúc và luồng tin cậy. Nét đứt xám: job không có quyền AWS; xanh dương: quyền phát hành (chỉ `main`, OIDC); cam đứt: truy cập AWS của verifier.*
+*Hình 3.1. Kiến trúc và luồng tin cậy.*
 
 Hệ thống gồm hai lớp kiểm soát, nối với nhau bằng chữ ký số:
 
@@ -64,6 +70,8 @@ Hệ thống gồm hai lớp kiểm soát, nối với nhau bằng chữ ký s�
 - **Chữ ký là cầu nối giữa hai lớp.** Admission không cần biết CI đã kiểm gì. Nó chỉ cần biết image được ký bởi một danh tính mà chỉ pipeline mới dùng được. Danh tính đó là role publisher, chỉ assume được từ nhánh `main` qua OIDC.
 
 Vai trò và giới hạn của từng cơ chế:
+
+*Bảng 3.4. Vai trò và giới hạn của từng cơ chế kiểm soát.*
 
 | Cơ chế | Trả lời câu hỏi | Giới hạn |
 |---|---|---|
@@ -82,6 +90,8 @@ Vai trò và giới hạn của từng cơ chế:
 
 ### 3.4.1. Các vùng tin cậy
 
+*Bảng 3.5. Các vùng tin cậy.*
+
 | Vùng | Được làm | Không được làm | Cách thực thi |
 |---|---|---|---|
 | Pull request (chưa tin cậy) | Chạy test, scan, policy-test | Có `id-token`, assume role AWS, phát hành | Workflow chỉ cấp `contents: read` (+ `security-events: write` cho SARIF); không dùng `pull_request_target` |
@@ -94,6 +104,8 @@ Vai trò và giới hạn của từng cơ chế:
 ### 3.4.2. Ba đường xác thực
 
 Trong cụm có ba nhu cầu truy cập AWS với mục đích khác nhau. Thiết kế tách chúng thành ba danh tính, mỗi danh tính chỉ đủ cho đúng mục đích của mình:
+
+*Bảng 3.6. Ba đường xác thực tới AWS.*
 
 | Đường | Mục đích | Trên EKS (thiết kế đích) | Trên kind (đồ án) |
 |---|---|---|---|
@@ -114,6 +126,8 @@ Thiết kế dựa trên các giả định sau. Mỗi giả định là một g
 
 ## 3.5. Thiết kế phân quyền
 
+*Bảng 3.7. Thiết kế phân quyền.*
+
 | Danh tính | Quyền cấp | Lý do |
 |---|---|---|
 | `devsecops-publisher` | Lấy token ECR; push/đọc/xem trạng thái ký chỉ trên repo `podinfo`; `signer:SignPayload` chỉ trên profile chính | Managed Signing ký dưới danh tính người push, nên publisher cần `SignPayload`; ngoài ra không cần gì khác |
@@ -129,6 +143,8 @@ Việc phân quyền tuân theo ba quy tắc:
 ## 3.6. Thiết kế security gate
 
 ### 3.6.1. Quy tắc
+
+*Bảng 3.8. Quy tắc của các cổng kiểm soát trong CI.*
 
 | Kiểm tra | Điều kiện đạt | Khi không đạt |
 |---|---|---|
@@ -156,6 +172,8 @@ Ngưỡng 0 Critical theo đề cương. Gate không dùng `--ignore-unfixed`, v
 
 Thiết kế tách kiểm soát admission thành hai policy độc lập:
 
+*Bảng 3.9. So sánh hai policy admission.*
+
 | Tiêu chí | Policy 1 (nguồn) | Policy 2 (chữ ký) |
 |---|---|---|
 | Câu hỏi | Image có đúng `<account>.dkr.ecr.<region>.amazonaws.com/podinfo@sha256:<64 hex>` không? | Mọi image có chữ ký Notation hợp lệ của profile tin cậy, chưa bị thu hồi không? |
@@ -180,6 +198,8 @@ Việc tách thành hai policy có ba lợi ích:
 
 ### 3.7.3. Lựa chọn công cụ admission
 
+*Bảng 3.10. Các phương án công cụ admission.*
+
 | Phương án | Ưu điểm | Nhược điểm | Quyết định |
 |---|---|---|---|
 | A. Kyverno + extension `kyverno-notation-aws` | Dùng đúng plugin AWS Signer (danh tính theo ARN profile, kiểm thu hồi); Kyverno đồng thời làm Policy 1 | Extension không còn bản phát hành sạch CVE; upstream sắp lưu trữ; dựa trên `ClusterPolicy` (deprecated) | Chọn, tự build và vá (Chương 4) |
@@ -191,6 +211,8 @@ Kyverno được ghim ở 1.19.2 vì extension tích hợp qua `ClusterPolicy`, 
 ### 3.7.4. Thiết kế dữ liệu kiểm thử
 
 Để mỗi ca chứng minh đúng một nguyên nhân, ba image cho các ca chữ ký nằm cùng repository `podinfo` và chỉ khác trạng thái chữ ký:
+
+*Bảng 3.11. Fixture cho các ca kiểm thử chữ ký.*
 
 | Fixture | Cách tạo | Dùng cho |
 |---|---|---|
@@ -206,6 +228,8 @@ Nếu dùng repository khác cho ca "chưa ký", thì Policy 1 sẽ chặn trư�
 
 Mỗi lần phát hành sinh ra `release.json`, gộp `verification.json` của job `verify` với thông tin của job `publish`:
 
+*Bảng 3.12. Các trường của hồ sơ phát hành `release.json`.*
+
 | Trường | Mục đích |
 |---|---|
 | `commit_sha`, `workflow_run_id`, `run_attempt` | Nguồn và lượt build |
@@ -219,6 +243,8 @@ Tag phát hành `sha-<commit12>-run-<run_id>-<attempt>` mang sẵn commit và ru
 
 ### 3.8.2. Ba loại SHA không được nhầm
 
+*Bảng 3.13. Ba loại SHA trong hồ sơ phát hành.*
+
 | SHA | Là gì | Lấy ở đâu |
 |---|---|---|
 | Image ID local | Digest của config image (hoặc của index, tùy image store của Docker) | `docker image inspect` sau khi build |
@@ -231,9 +257,11 @@ Ba giá trị này không bằng nhau. Thiết kế nối chúng bằng *quy tr�
 
 ![Hình 3.2. Chuỗi truy vết](figures/hinh-3-2-truy-vet.svg)
 
-*Hình 3.2. Chuỗi truy vết, chiều xuôi (pipeline) và chiều ngược (từ Pod), với số liệu thật của TC01.*
+*Hình 3.2. Chuỗi truy vết chiều xuôi và chiều ngược (số liệu của TC01).*
 
 ## 3.9. Thiết kế kiểm thử
+
+*Bảng 3.14. Ma trận ca kiểm thử.*
 
 | ID | Tình huống | Lớp phải chặn | Kết quả mong đợi | Loại |
 |---|---|---|---|---|
@@ -255,6 +283,8 @@ Quy ước bằng chứng:
 - Mỗi lượt thử admission có một yêu cầu đối chứng hợp lệ và một namespace ngoài phạm vi làm mốc.
 
 ## 3.10. Tóm tắt các quyết định thiết kế
+
+*Bảng 3.15. Tóm tắt các quyết định thiết kế.*
 
 | # | Quyết định | Lý do chính | Thay thế đã cân nhắc |
 |---|---|---|---|
