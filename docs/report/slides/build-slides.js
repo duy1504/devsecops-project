@@ -173,8 +173,36 @@ pres.addSection({ title: "Thiết kế" });
 }
 {
   const s = content("Thiết kế", "Ba danh tính, mỗi danh tính một việc", [1, 2, 4]);
-  s.addImage({ path: path.join(FIG, "hinh-4-1-xac-thuc.png"), x: 0.6, y: 1.95, w: 12.13, h: 12.13 * 940 / 2700,
-    altText: "Ba đường xác thực: GitHub OIDC tới role publisher, extension tới role verifier, kubelet với imagePullSecret" });
+  // Dựng bằng hộp chữ (không dùng ảnh Hình 4.1) để chữ đủ lớn khi chiếu
+  const heads = ["Thành phần", "Credential lấy từ", "Role / phiên", "Được làm gì trên AWS"];
+  const bw = (12.13 - 3 * 0.35) / 4;
+  heads.forEach((t, k) => s.addText(t, { x: 0.6 + k * (bw + 0.35), y: 1.55, w: bw, h: 0.35, fontSize: 14, bold: true,
+    color: C.accent5, align: "center", margin: 0, isTextBox: true }));
+  const R = [
+    [["GitHub Actions", "job publish, chỉ khi push main"], ["Token OIDC do GitHub ký", "sub chỉ khớp nhánh main"],
+     ["devsecops-publisher", "AssumeRoleWithWebIdentity, phiên 900 s"], ["Push ECR podinfo, SignPayload", "Không: IAM, signing rule, xóa image"]],
+    [["Extension xác minh", "Kyverno gọi khi tạo Pod (Policy 2)"], ["Secret verifier-aws-credentials", "nạp bằng refresh-lab-credentials.sh"],
+     ["devsecops-verifier", "AssumeRole từ phiên SSO, ≤ 1 giờ"], ["Đọc chữ ký, kiểm thu hồi", "Không: push, ký (PutImage bị từ chối)"]],
+    [["kubelet (node kind)", "kéo image sau khi admission nhận"], ["imagePullSecret ecr-pull", "gắn ServiceAccount default"],
+     ["Token ECR, ≤ 12 giờ", "lấy bằng role verifier, chỉ đọc"], ["Kéo layer từ ECR podinfo", "Không cấp quyền cho plugin AWS Signer"]],
+  ];
+  R.forEach((row, r) => {
+    const y = 2.0 + r * 1.42, h = 1.22;
+    row.forEach(([t1, t2], k) => {
+      const x = 0.6 + k * (bw + 0.35);
+      card(s, x, y, bw, h, k === 0 ? C.text2 : (k === 3 ? C.background1 : C.background2), `danh-tinh-${r + 1}-${k + 1}`);
+      if (k === 3) s.addShape(S.roundRect, { x, y, w: bw, h, rectRadius: 0.08, fill: { color: C.background1 }, line: { color: C.accent2, width: 1.25 } });
+      s.addText([
+        { text: t1, options: { bold: true, fontSize: 16, color: k === 0 ? C.background1 : C.text2, breakLine: true } },
+        { text: t2, options: { fontSize: 13, color: k === 0 ? C.accent6 : (k === 3 ? C.accent3 : C.text1) } },
+      ], { x: x + 0.12, y, w: bw - 0.24, h, align: "center", valign: "middle", margin: 0, isTextBox: true });
+      if (k < 3) arrow(s, x + bw + 0.05, y + h / 2, 0.25, 0);
+    });
+  });
+  s.addText([
+    { text: "Quản trị lab: ", options: { bold: true } }, { text: "phiên SSO 8 giờ, chỉ trên máy lab, không dùng trong CI.   " },
+    { text: "Deployer: ", options: { bold: true } }, { text: "Role app-deployer, không truy cập AWS, không đọc Secret, không exec." },
+  ], { x: 0.6, y: 6.3, w: 12.13, h: 0.5, fontSize: 14, color: C.text2, margin: 0, isTextBox: true });
   s.addNotes("Ba nhu cầu truy cập AWS, ba danh tính. Publisher chỉ push + ký, chỉ assume được từ nhánh main qua OIDC. Verifier chỉ đọc + kiểm thu hồi; trên kind credential sống tối đa 1 giờ. Kubelet chỉ kéo image.");
 }
 
@@ -182,7 +210,7 @@ pres.addSection({ title: "Thiết kế" });
 pres.addSection({ title: "Triển khai" });
 {
   const s = content("Triển khai", "Build một lần, push đúng file đã quét", [1, 2]);
-  s.addText("Job verify — không có quyền AWS · chạy cho mọi PR", { x: 0.6, y: 1.6, w: 12.1, h: 0.4, fontSize: 16, bold: true, color: C.accent5, margin: 0, isTextBox: true });
+  s.addText("Job verify: không có quyền AWS, chạy cho mọi PR", { x: 0.6, y: 1.6, w: 12.1, h: 0.4, fontSize: 16, bold: true, color: C.accent5, margin: 0, isTextBox: true });
   const v = ["Unit test", "Gitleaks\ntoàn lịch sử", "Build 1 lần\n→ image.tar", "SBOM\nSyft, CycloneDX", "Trivy gate\n0 Critical"];
   const vw = (12.13 - 4 * 0.3) / 5;
   v.forEach((t, i) => {
@@ -193,7 +221,7 @@ pres.addSection({ title: "Triển khai" });
   });
   arrow(s, 2.0, 3.2, 0, 0.6, C.accent1);
   s.addText("PASS + push vào main", { x: 2.15, y: 3.3, w: 3.5, h: 0.4, fontSize: 14, bold: true, color: C.accent1, margin: 0, isTextBox: true });
-  s.addText("Job publish — OIDC, chỉ nhánh main", { x: 0.6, y: 3.9, w: 12.1, h: 0.4, fontSize: 16, bold: true, color: C.accent1, margin: 0, isTextBox: true });
+  s.addText("Job publish: OIDC, chỉ nhánh main", { x: 0.6, y: 3.9, w: 12.1, h: 0.4, fontSize: 16, bold: true, color: C.accent1, margin: 0, isTextBox: true });
   const p = ["Kiểm SHA-256\n+ image ID", "Push tag\nsha-<commit>-run-<id>", "Chờ ký COMPLETE\nđúng profile", "Ghi release.json"];
   const pw = (12.13 - 3 * 0.3) / 4;
   p.forEach((t, i) => {
@@ -281,7 +309,7 @@ pres.addSection({ title: "Demo" });
 // ================= Kết quả =================
 pres.addSection({ title: "Kết quả" });
 {
-  const s = content("Kết quả", "10/10 ca chặn đúng lớp, đúng lý do", [0, 1, 2, 3, 4]);
+  const s = content("Kết quả", "Kết quả 10 ca kiểm thử: 10/10 đạt", [0, 1, 2, 3, 4]);
   const MONO = new Set([3, 4, 5]); // TC04–TC06: trích nguyên văn thông báo từ chối
   const head = ["Ca", "Tình huống", "Lớp chặn", "Kết quả"].map(t => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text2 } } }));
   const rows = [
@@ -306,7 +334,7 @@ pres.addSection({ title: "Kết quả" });
   s.addNotes("Mỗi ca xác định trước lớp phải chặn và nguyên nhân; chỉ 'Đạt' khi chặn đúng lớp, đúng nguyên nhân. Policy 2 chạy 4 lượt, đều 6/6. Kết quả admission khớp xác minh độc lập bằng notation verify.");
 }
 {
-  const s = content("Kết quả", "Chi phí bảo mật chỉ vài giây", [1, 3, 4]);
+  const s = content("Kết quả", "Chi phí thời gian của các lớp kiểm soát", [1, 3, 4]);
   const stats = [
     ["< 10 s", "để quét, trong job verify 105,5 s (n = 35)"],
     ["2,2 s", "chờ ký sau khi push (n = 4)"],
@@ -347,9 +375,9 @@ pres.addSection({ title: "Kết quả" });
 // ================= Kết luận =================
 pres.addSection({ title: "Kết luận" });
 {
-  const s = content("Kết luận", "Chạy thật mới lộ ra lỗi", [1, 4]);
+  const s = content("Kết luận", "Các lỗi phát hiện khi chạy thật", [1, 4]);
   const items = [
-    ["Extension không nhận token Kyverno 1.19", "Mọi Pod bị chặn. Vá TokenReview khai báo audience — không tắt bước xác thực"],
+    ["Extension không nhận token Kyverno 1.19", "Mọi Pod bị chặn. Vá TokenReview khai báo audience; không tắt bước xác thực"],
     ["Extension ghi bearer token vào log", "Bản vá chỉ ghi tên user; script thu bằng chứng lọc chuỗi JWT"],
     ["Claim OIDC thật khác mẫu tài liệu", "Repo dùng immutable subject (ID số); viết trust policy theo claim thật"],
     ["Repo public làm lộ account ID", "Account ID để ở Secret (log tự che); release.json thay bằng <ACCOUNT_ID>"],
@@ -361,10 +389,10 @@ pres.addSection({ title: "Kết luận" });
     s.addText(h, { x: x + 1.05, y: y + 0.25, w: w - 1.35, h: 0.75, fontSize: 18, bold: true, color: C.text2, valign: "top", margin: 0, isTextBox: true });
     s.addText("→ " + d, { x: x + 1.05, y: y + 1.05, w: w - 1.35, h: 1.0, fontSize: 15, color: C.text1, valign: "top", margin: 0, isTextBox: true });
   });
-  s.addNotes("Bốn lỗi không thể thấy khi chỉ đọc tài liệu. Nguyên tắc: không 'chữa' bằng cách nới lỏng kiểm soát. Còn: extension bản phát hành 6 Critical; 'image ID' khác nghĩa tùy image store (Chương 4 mục 4.8).");
+  s.addNotes("Bốn lỗi chỉ xuất hiện khi chạy trên hệ thống thật. Nguyên tắc: không 'chữa' bằng cách nới lỏng kiểm soát. Còn: extension bản phát hành 6 Critical; 'image ID' khác nghĩa tùy image store (Chương 4 mục 4.8).");
 }
 {
-  const s = content("Kết luận", "Giới hạn cần nói rõ", [2, 3, 4]);
+  const s = content("Kết luận", "Giới hạn của đồ án", [2, 3, 4]);
   const lim = [
     ["ECR ký mọi image push vào repo", "“Chỉ image đạt mới được ký” dựa vào pipeline và phân quyền push"],
     ["Chữ ký không chứng minh nội dung lành tính", "Pipeline hay role publisher bị chiếm vẫn ký được image độc hại"],
@@ -382,19 +410,19 @@ pres.addSection({ title: "Kết luận" });
   const mit = ["Chỉ role publisher push được (OIDC, chỉ main)", "Gate CI chạy trước khi push", "Branch protection, action ghim SHA", "Hướng phát triển: ký attestation kết quả quét"];
   s.addText(mit.map((t, k) => ({ text: t, options: { bullet: true, breakLine: k < mit.length - 1 } })),
     { x: 8.3, y: 2.65, w: 4.2, h: 3.7, fontSize: 16, color: C.background1, paraSpaceAfter: 12, valign: "top", margin: 0, isTextBox: true });
-  s.addNotes("Nói thẳng giới hạn. Ngoài ra: môi trường kind một node, triển khai thủ công, credential verifier ≤ 1 giờ; ClusterPolicy deprecated; cỡ mẫu đo nhỏ.");
+  s.addNotes("Trình bày các giới hạn. Ngoài ra: môi trường kind một node, triển khai thủ công, credential verifier ≤ 1 giờ; ClusterPolicy deprecated; cỡ mẫu đo nhỏ.");
 }
 {
-  const s = content("Kết luận", "Câu trả lời là có — và bước tiếp theo", [0, 1, 2, 3, 4]);
+  const s = content("Kết luận", "Kết luận và hướng phát triển", [0, 1, 2, 3, 4]);
   card(s, 0.6, 1.75, 6.0, 4.85, C.text2, "ket-luan");
   s.addText("Trả lời câu hỏi nghiên cứu: CÓ", { x: 0.95, y: 2.0, w: 5.4, h: 0.55, fontSize: 22, bold: true, color: C.accent2, margin: 0, isTextBox: true });
-  const conc = ["4/4 tình huống bị chặn đúng lớp", "Luồng hợp lệ đi trọn commit → Pod, không ký tay", "Truy vết hai chiều", "Chi phí: vài giây"];
+  const conc = ["4/4 tình huống bị chặn đúng lớp", "Luồng hợp lệ đi trọn commit → Pod, không ký tay", "Truy vết hai chiều", "Chi phí thời gian nhỏ (vài giây)"];
   s.addText(conc.map((t, k) => ({ text: t, options: { bullet: true, breakLine: k < conc.length - 1 } })),
     { x: 0.95, y: 2.75, w: 5.4, h: 2.7, fontSize: 18, color: C.background1, paraSpaceAfter: 12, valign: "top", margin: 0, isTextBox: true });
   s.addText("TC01–TC10: 10/10 đạt · Policy 2 chạy 4 lượt, đều 6/6", { x: 0.95, y: 5.75, w: 5.4, h: 0.55, fontSize: 15, color: C.accent6, valign: "top", margin: 0, isTextBox: true });
   s.addText("Hướng phát triển", { x: 6.95, y: 1.8, w: 5.78, h: 0.5, fontSize: 22, bold: true, color: C.text2, margin: 0, isTextBox: true });
   const nxt = [
-    ["Ký attestation kết quả quét", "và kiểm ở admission — niềm tin không còn chỉ dựa vào phân quyền"],
+    ["Ký attestation kết quả quét", "và kiểm ở admission, để niềm tin không chỉ dựa vào phân quyền"],
     ["EKS + IRSA, GitOps", "credential tự làm mới, triển khai tự động"],
     ["Quét lại định kỳ từ SBOM", "và xử lý Pod đang chạy khi thu hồi chữ ký"],
   ];
@@ -404,7 +432,7 @@ pres.addSection({ title: "Kết luận" });
     s.addText(h, { x: 7.7, y, w: 5.03, h: 0.45, fontSize: 18, bold: true, color: C.text2, margin: 0, isTextBox: true });
     s.addText(d, { x: 7.7, y: y + 0.47, w: 5.03, h: 0.75, fontSize: 15, color: C.text1, valign: "top", margin: 0, isTextBox: true });
   });
-  s.addNotes("Kết luận và hướng phát triển (Chương 6). Hướng 1 quan trọng nhất: biến giả định 'image có chữ ký là image đã qua quét' thành điều kiện được kiểm ở admission.");
+  s.addNotes("Kết luận và hướng phát triển (Chương 6). Hướng 1 giải quyết hạn chế lớn nhất: biến giả định 'image có chữ ký là image đã qua quét' thành điều kiện được kiểm ở admission.");
 }
 {
   const s = pres.addSlide({ masterName: "TIEU_DE", sectionTitle: "Kết luận" });
@@ -416,7 +444,7 @@ pres.addSection({ title: "Kết luận" });
   ], { x: 0.8, y: 4.6, w: 11.7, h: 0.5, fontSize: 18, margin: 0, isTextBox: true });
   s.addText("Báo cáo: docs/report/  ·  Bằng chứng: docs/evidence/  ·  Kết quả: docs/test-results.md",
     { x: 0.8, y: 5.2, w: 11.7, h: 0.45, fontSize: 15, color: C.accent6, margin: 0, isTextBox: true });
-  s.addNotes("Câu hỏi thường gặp và câu trả lời: Phụ lục B mục B.4. Các slide sau là dự phòng — chỉ mở khi được hỏi.");
+  s.addNotes("Câu hỏi thường gặp và câu trả lời: Phụ lục B mục B.4. Các slide sau là dự phòng, chỉ mở khi được hỏi.");
 }
 
 // ================= Dự phòng =================

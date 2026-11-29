@@ -1,6 +1,6 @@
 # Tài liệu tham khảo
 
-> Dùng chung cho toàn báo cáo; trong văn bản trích theo số `[n]`. Mọi liên kết được kiểm tra truy cập được (HTTP 200) ngày **28/11/2026**. Riêng [9] chặn truy cập tự động (HTTP 403), nên cần mở bằng trình duyệt để xác nhận. Với tài liệu thay đổi theo phiên bản (Kyverno, AWS CLI), nội dung được đối chiếu với đúng phiên bản đồ án dùng (`docs/versions.md`).
+> Trong văn bản, tài liệu được trích theo số thứ tự [n]. Các liên kết được truy cập ngày 28/11/2026. Với tài liệu thay đổi theo phiên bản (Kyverno, AWS CLI), nội dung được đối chiếu với đúng phiên bản mà đồ án sử dụng.
 
 ## Khung tham chiếu và tiêu chuẩn
 

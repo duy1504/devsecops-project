@@ -6,7 +6,7 @@ const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell,
   WidthType, ShadingType, BorderStyle, ImageRun, PageBreak, Footer, Header, PageNumber,
-  TableOfContents, ExternalHyperlink, LevelFormat, TabStopType, VerticalAlign, PageOrientation,
+  TableOfContents, ExternalHyperlink, LevelFormat, TabStopType, VerticalAlign, PageOrientation, NumberFormat,
 } = require("docx");
 
 const REPORT = path.join(__dirname, "..");
@@ -259,17 +259,17 @@ const cover = [
 
 // ---------- Danh mục từ viết tắt ----------
 const ABBR = [
-  ["AWS", "Amazon Web Services"], ["CEL", "Common Expression Language — ngôn ngữ biểu thức dùng trong policy Kubernetes/Kyverno"],
-  ["CI/CD", "Continuous Integration / Continuous Delivery — tích hợp và chuyển giao liên tục"], ["CVE", "Common Vulnerabilities and Exposures — mã định danh lỗ hổng"],
+  ["AWS", "Amazon Web Services"], ["CEL", "Common Expression Language: ngôn ngữ biểu thức dùng trong policy Kubernetes/Kyverno"],
+  ["CI/CD", "Continuous Integration / Continuous Delivery: tích hợp và chuyển giao liên tục"], ["CVE", "Common Vulnerabilities and Exposures: mã định danh lỗ hổng"],
   ["DevSecOps", "Đưa kiểm soát bảo mật vào quy trình DevOps"], ["ECR", "Amazon Elastic Container Registry"],
   ["EKS", "Amazon Elastic Kubernetes Service"], ["IAM", "AWS Identity and Access Management"],
-  ["IRSA", "IAM Roles for Service Accounts — cấp role AWS cho ServiceAccount trên EKS"], ["JWT", "JSON Web Token"],
-  ["KMS", "AWS Key Management Service"], ["OCI", "Open Container Initiative — chuẩn image và registry"],
-  ["OIDC", "OpenID Connect — xác thực liên kết, dùng cho GitHub Actions → AWS"], ["PR", "Pull request"],
-  ["RBAC", "Role-Based Access Control — phân quyền theo vai trò trong Kubernetes"], ["SBOM", "Software Bill of Materials — danh mục thành phần phần mềm"],
+  ["IRSA", "IAM Roles for Service Accounts: cấp role AWS cho ServiceAccount trên EKS"], ["JWT", "JSON Web Token"],
+  ["KMS", "AWS Key Management Service"], ["OCI", "Open Container Initiative: chuẩn image và registry"],
+  ["OIDC", "OpenID Connect: xác thực liên kết, dùng cho GitHub Actions → AWS"], ["PR", "Pull request"],
+  ["RBAC", "Role-Based Access Control: phân quyền theo vai trò trong Kubernetes"], ["SBOM", "Software Bill of Materials: danh mục thành phần phần mềm"],
   ["SHA-256", "Hàm băm dùng làm digest/checksum"], ["SLSA", "Supply-chain Levels for Software Artifacts"],
   ["SSDF", "Secure Software Development Framework (NIST SP 800-218)"], ["SSO", "Single Sign-On (IAM Identity Center)"],
-  ["TC", "Test case — ca kiểm thử (TC01–TC10)"],
+  ["TC", "Test case: ca kiểm thử (TC01–TC10)"],
 ];
 function abbrTable() {
   const w = [cm(3.2), CONTENT_W - cm(3.2)];
@@ -299,11 +299,12 @@ const front = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 300 }, children: [tr("DANH MỤC TỪ VIẾT TẮT", { bold: true, size: 32, color: NAVY })] }),
   abbrTable(),
 ];
-const mainSections = [];
-let cur = front, first = true;
+// Phần đầu (mục lục, viết tắt) đánh số La Mã; nội dung chính bắt đầu từ trang 1
+const mainSections = [{ properties: { page: { ...PAGE, pageNumbers: { start: 1, formatType: NumberFormat.LOWER_ROMAN } } }, headers: header(), footers: footer(), children: front }];
+let cur = [], first = true;
 const flush = () => {
   if (!cur.length) return;
-  mainSections.push({ properties: { page: first ? { ...PAGE, pageNumbers: { start: 1 } } : PAGE }, headers: header(), footers: footer(), children: cur });
+  mainSections.push({ properties: { page: first ? { ...PAGE, pageNumbers: { start: 1, formatType: NumberFormat.DECIMAL } } : PAGE }, headers: header(), footers: footer(), children: cur });
   first = false; cur = [];
 };
 for (const item of body) {

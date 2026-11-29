@@ -1,8 +1,8 @@
 # Phụ lục A. Hướng dẫn dựng lại hệ thống
 
-> Hướng dẫn dựng lại toàn bộ hệ thống từ đầu, theo đúng thứ tự đã dùng trong đồ án. Lệnh là **Bash trên WSL2 Ubuntu**, chạy tại thư mục gốc của repo, trừ khi ghi rõ PowerShell hoặc Git Bash. Repo: <https://github.com/duy1504/devsecops-project>.
+> Hướng dẫn dựng lại toàn bộ hệ thống từ đầu, theo đúng thứ tự đã dùng trong đồ án. Lệnh là Bash trên WSL2 Ubuntu, chạy tại thư mục gốc của repo, trừ khi ghi rõ PowerShell hoặc Git Bash. Repo: <https://github.com/duy1504/devsecops-project>.
 >
-> **Trạng thái kiểm chứng:** từng bước dưới đây đã chạy thật trong quá trình làm đồ án (17–26/11/2026). Toàn bộ chuỗi **chưa** được chạy lại một lượt trên một máy và account hoàn toàn mới. Đây là việc cần làm trước khi nộp (kế hoạch mục 16, 18).
+> **Trạng thái kiểm chứng:** từng bước dưới đây đã chạy thật trong quá trình làm đồ án (17–26/11/2026). Toàn bộ chuỗi chưa được chạy lại một lượt trên một máy và account hoàn toàn mới.
 
 ## A.1. Yêu cầu
 
@@ -17,7 +17,7 @@
 **Quy tắc an toàn:**
 - Không ghi account ID, access key, token hay kubeconfig vào file trong repo hay vào commit.
 - Mọi credential AWS trên máy lab đều là phiên SSO hoặc credential tạm.
-- Repo public thì account ID phải để trong GitHub **Secret**, không để trong Variable (mục A.4).
+- Repo public thì account ID phải để trong GitHub Secret, không để trong Variable (mục A.4).
 
 ## A.2. Công cụ
 
@@ -49,9 +49,9 @@ source scripts/aws-env.sh            # đặt biến chung; account ID lấy t�
 echo "$ECR_IMAGE"                    # <ACCOUNT_ID>.dkr.ecr.ap-southeast-1.amazonaws.com/podinfo
 ```
 
-## A.3. Hạ tầng AWS (chạy một lần, **đúng thứ tự**)
+## A.3. Hạ tầng AWS (chạy một lần, đúng thứ tự)
 
-> ⚠️ **Thứ tự bắt buộc.** Fixture "chưa ký" và "sai người ký" phải tạo **trước** khi bật Managed Signing. Sau khi bật, mọi image push vào `podinfo` đều được ký bằng profile tin cậy, và không tạo lại được fixture theo cách này nữa. Không bao giờ push lại hay gắn thêm tag cho fixture.
+> **Thứ tự bắt buộc.** Fixture "chưa ký" và "sai người ký" phải tạo trước khi bật Managed Signing. Sau khi bật, mọi image push vào `podinfo` đều được ký bằng profile tin cậy, và không tạo lại được fixture theo cách này nữa. Không bao giờ push lại hay gắn thêm tag cho fixture.
 
 ```bash
 source scripts/aws-env.sh
@@ -83,7 +83,7 @@ bash scripts/aws-create-publisher-role.sh
 bash scripts/aws-lifecycle.sh
 ```
 
-**Dạng claim `sub` của OIDC.** Trust policy phải khớp `sub` **thực tế** của repo. Kiểm trên Windows (PowerShell):
+**Dạng claim `sub` của OIDC.** Trust policy phải khớp `sub` thực tế của repo. Kiểm trên Windows (PowerShell):
 
 ```powershell
 gh api repos/<owner>/<repo>/actions/oidc/customization/sub
@@ -139,7 +139,7 @@ bash scripts/install-notation-ext.sh
 bash scripts/preflight.sh
 ```
 
-Nếu build extension cho ra image ID khác (build không tái lập từng byte), cập nhật giá trị ghim trong `scripts/install-notation-ext.sh`, `scripts/preflight.sh` và `docs/versions.md` mục 2b, **sau khi** gate Trivy đạt.
+Nếu build extension cho ra image ID khác (build không tái lập từng byte), cập nhật giá trị ghim trong `scripts/install-notation-ext.sh`, `scripts/preflight.sh` và `docs/versions.md` mục 2b, sau khi gate Trivy đạt.
 
 ## A.6. Phát hành và triển khai
 
@@ -148,14 +148,14 @@ Nếu build extension cho ra image ID khác (build không tái lập từng byte
    - push tag `sha-<commit12>-run-<id>-<attempt>`;
    - chờ ký `COMPLETE`;
    - upload artifact `release-<run>-<attempt>`.
-3. Tải hồ sơ phát hành (**Git Bash** trên Windows, vì cần `gh`):
+3. Tải hồ sơ phát hành (Git Bash trên Windows, vì cần `gh`):
 
    ```bash
    bash scripts/fetch-release.sh            # run push main thành công mới nhất
    bash scripts/fetch-release.sh <run-id>   # hoặc một run cụ thể
    ```
 
-4. Triển khai (**WSL**):
+4. Triển khai (WSL):
 
    ```bash
    bash scripts/refresh-lab-credentials.sh                       # nếu credential đã quá ~50 phút
@@ -168,7 +168,7 @@ Nếu build extension cho ra image ID khác (build không tái lập từng byte
    - chờ rollout, kiểm Pod chạy đúng digest;
    - smoke test `/healthz` và `/version`.
 
-**Rollback:** triển khai lại `release.json` của bản tốt trước đó. Việc này **vẫn đi qua admission**; không chuyển policy sang Audit hay tắt verifier để rollback.
+**Rollback:** triển khai lại `release.json` của bản tốt trước đó. Việc này vẫn đi qua admission; không chuyển policy sang Audit hay tắt verifier để rollback.
 
 ## A.7. Chạy lại các ca kiểm thử
 
@@ -180,7 +180,7 @@ Nếu build extension cho ra image ID khác (build không tái lập từng byte
 | TC01 trọn luồng | mục A.6 | |
 | TC10 | `bash scripts/check-rbac.sh` | Impersonation group `devsecops-deployers` |
 | `notation verify` | `bash scripts/notation-verify.sh` | signed pass; unsigned, wrong-signer fail; đối chứng |
-| TC02, TC03 | Mở PR từ nhánh demo theo `demo/commands.md` | **Đóng PR, xóa nhánh** sau khi có bằng chứng; chuỗi `DEMO_SECRET_` không được vào `main` |
+| TC02, TC03 | Mở PR từ nhánh demo theo `demo/commands.md` | Đóng PR, xóa nhánh sau khi có bằng chứng; chuỗi `DEMO_SECRET_` không được vào `main` |
 | Đo đạc | `bash scripts/ci-metrics.sh 40` (Git Bash); `bash scripts/signing-latency.sh` (WSL) | |
 
 Bằng chứng được ghi vào `reports/<loại>/<thời điểm UTC>/`.
@@ -194,7 +194,7 @@ bash scripts/refresh-lab-credentials.sh   # credential verifier chỉ sống ≤
 bash scripts/preflight.sh                 # phải ĐẠT trước khi demo
 ```
 
-Credential verifier hết hạn thì mọi Pod **mới** trong `app` và `demo` bị chặn cho tới khi refresh. Đây là hành vi fail-closed đúng thiết kế, không phải lỗi. Pod đang chạy không bị ảnh hưởng.
+Credential verifier hết hạn thì mọi Pod mới trong `app` và `demo` bị chặn cho tới khi refresh. Đây là hành vi fail-closed đúng thiết kế, không phải lỗi. Pod đang chạy không bị ảnh hưởng.
 
 ## A.9. Sự cố thường gặp
 
@@ -215,7 +215,7 @@ Credential verifier hết hạn thì mọi Pod **mới** trong `app` và `demo` 
 
 ## A.10. Thu dọn
 
-Sau khi bảo vệ, theo kế hoạch mục 17:
+Khi kết thúc đồ án:
 1. Tải về bản sao bằng chứng, `release.json`, log và video.
 2. Xóa cụm kind: `kind delete cluster --name devsecops`.
 3. Xóa image và repository `podinfo`.
