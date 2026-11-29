@@ -4,33 +4,24 @@
 
 ## 1.1. Bối cảnh và lý do chọn đề tài
 
-Phần mềm ngày nay hiếm khi được viết từ đầu. Một ứng dụng container điển hình được ghép từ mã nguồn của nhóm phát triển, hàng trăm thư viện mã nguồn mở, một image nền do bên thứ ba duy trì, và được build, đóng gói, phân phối qua một chuỗi công cụ tự động: hệ thống CI, registry, nền tảng điều phối. Tập hợp các mắt xích đó là **chuỗi cung ứng phần mềm**. Mỗi mắt xích là một điểm mà kẻ tấn công có thể nhắm tới thay vì tấn công trực tiếp ứng dụng.
+Phần mềm ngày nay hiếm khi được viết từ đầu. Một ứng dụng container điển hình được ghép từ mã nguồn của nhóm phát triển, hàng trăm thư viện mã nguồn mở, một image nền do bên thứ ba duy trì, và được build, đóng gói, phân phối qua một chuỗi công cụ tự động: hệ thống CI, registry, nền tảng điều phối. Tập hợp các mắt xích đó là chuỗi cung ứng phần mềm. Mỗi mắt xích là một điểm mà kẻ tấn công có thể nhắm tới thay vì tấn công trực tiếp ứng dụng.
 
-Một số sự cố nổi bật cho thấy rủi ro này là có thật:
-
-| Sự cố | Mắt xích bị tấn công |
-|---|---|
-| SolarWinds (2020) | Hệ thống build: mã độc được chèn vào bản cập nhật hợp lệ, có chữ ký của nhà cung cấp |
-| Codecov (2021) | Công cụ trong CI: script tải lên bị sửa để đánh cắp biến môi trường chứa secret của pipeline |
-| xz-utils (2024, CVE-2024-3094) | Dependency mã nguồn mở: backdoor được đưa vào thư viện nén qua người bảo trì |
-| tj-actions/changed-files (2025, CVE-2025-30066) | GitHub Action của bên thứ ba: tag bị trỏ sang commit độc hại, làm lộ secret trong log CI |
-
-Bài học chung: một container image "chạy được" chưa đủ để kết luận nó đáng tin. Cần trả lời được các câu hỏi sau:
+Các sự cố SolarWinds (2020), Codecov (2021), xz-utils (2024) và tj-actions/changed-files (2025) cho thấy rủi ro này có thật. Mỗi vụ nhắm vào một mắt xích khác nhau: hệ thống build, công cụ trong CI, thư viện mã nguồn mở và GitHub Action của bên thứ ba (phân tích ở mục 2.2.1). Vì vậy, một container image "chạy được" chưa đủ để kết luận nó đáng tin. Cần trả lời được các câu hỏi sau:
 - image chứa những gì;
 - có lỗ hổng nghiêm trọng đã biết không;
 - có lộ thông tin bí mật không;
 - do ai phát hành, từ mã nguồn nào;
 - có đúng là image đã được kiểm tra hay đã bị thay thế.
 
-Các câu hỏi này phải được trả lời **tự động**, ở **mỗi lần** phát hành và triển khai, chứ không phải bằng một lần rà soát thủ công.
+Các câu hỏi này phải được trả lời tự động, ở mỗi lần phát hành và triển khai, chứ không phải bằng một lần rà soát thủ công.
 
-Hướng **DevSecOps** đưa các kiểm soát bảo mật vào chính quy trình CI/CD. Các thực hành tiêu biểu là quét secret, quét lỗ hổng, sinh SBOM (*Software Bill of Materials*, danh mục thành phần phần mềm), ký số artifact, và kiểm soát ở bước triển khai bằng *admission policy* của Kubernetes. Mỗi thực hành đều có công cụ trưởng thành. Câu hỏi thực tế là **phối hợp chúng thế nào** để các kiểm soát bổ sung cho nhau, không để lại khe hở giữa "đã kiểm ở CI" và "đang chạy trên cụm".
+Hướng DevSecOps đưa các kiểm soát bảo mật vào chính quy trình CI/CD. Các thực hành tiêu biểu là quét secret, quét lỗ hổng, sinh SBOM (*Software Bill of Materials*, danh mục thành phần phần mềm), ký số artifact, và kiểm soát ở bước triển khai bằng *admission policy* của Kubernetes. Mỗi thực hành đều đã có công cụ hỗ trợ. Vấn đề là phối hợp chúng thế nào để các kiểm soát bổ sung cho nhau, không để lại khe hở giữa "đã kiểm ở CI" và "đang chạy trên cụm".
 
 Đề tài chọn bộ công nghệ gắn với hạ tầng AWS và Kubernetes:
-- **GitHub Actions** cho pipeline;
-- **Gitleaks**, **Trivy** và **Syft** để quét secret, quét lỗ hổng và sinh SBOM;
-- **Amazon ECR** làm registry, với tính năng **ECR Managed Signing** dùng **AWS Signer** để ký image tự động khi push. Tính năng này loại bỏ việc tự quản lý khóa ký trong pipeline;
-- **Kyverno** làm admission controller trên Kubernetes, kiểm nguồn gốc và chữ ký của image trước khi cho phép tạo Pod.
+- GitHub Actions cho pipeline;
+- Gitleaks, Trivy và Syft để quét secret, quét lỗ hổng và sinh SBOM;
+- Amazon ECR làm registry, với tính năng ECR Managed Signing dùng AWS Signer để ký image tự động khi push. Tính năng này loại bỏ việc tự quản lý khóa ký trong pipeline;
+- Kyverno làm admission controller trên Kubernetes, kiểm nguồn gốc và chữ ký của image trước khi cho phép tạo Pod.
 
 ## 1.2. Mục tiêu
 
@@ -55,7 +46,7 @@ Mục tiêu được cụ thể hóa thành bảy kết quả có tiêu chí ngh
 
 ## 1.3. Câu hỏi nghiên cứu
 
-> **Phối hợp kiểm soát trong CI và tại Kubernetes admission có phát hiện hoặc ngăn chặn được bốn tình huống — secret trong mã nguồn, image có lỗ hổng mức Critical, image chưa ký và image từ nguồn không được phép — đồng thời truy vết được từ Pod đang chạy về digest, SBOM và commit nguồn hay không?**
+> Phối hợp kiểm soát trong CI và tại Kubernetes admission có phát hiện hoặc ngăn chặn được bốn tình huống (secret trong mã nguồn, image có lỗ hổng mức Critical, image chưa ký và image từ nguồn không được phép), đồng thời truy vết được từ Pod đang chạy về digest, SBOM và commit nguồn hay không?
 
 Câu hỏi được trả lời bằng thực nghiệm: mỗi tình huống có ca kiểm thử với lớp chặn và nguyên nhân xác định trước, kèm đối chứng và bằng chứng (Chương 5).
 

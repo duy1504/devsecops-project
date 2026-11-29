@@ -1,12 +1,12 @@
 # Chương 3. Phân tích và thiết kế (bản nháp)
 
-> Bản nháp theo dàn ý `KE_HOACH_DO_AN_FINAL.md` mục 15. Chương này trình bày **vì sao** hệ thống được thiết kế như vậy; cách cài đặt nằm ở Chương 4, kết quả kiểm chứng ở Chương 5. Nguồn: kế hoạch mục 1–2, 8.4, 9, 11, 12 và `docs/architecture.md`. Hình vẽ ở `figures/` (SVG; bản PNG để chèn vào Word/slide).
+> Bản nháp theo dàn ý `KE_HOACH_DO_AN_FINAL.md` mục 15. Chương này trình bày vì sao hệ thống được thiết kế như vậy; cách cài đặt nằm ở Chương 4, kết quả kiểm chứng ở Chương 5. Nguồn: kế hoạch mục 1–2, 8.4, 9, 11, 12 và `docs/architecture.md`. Hình vẽ ở `figures/` (SVG; bản PNG để chèn vào Word/slide).
 
 ## 3.1. Phân tích bài toán
 
 ### 3.1.1. Mô hình mối đe dọa
 
-Đề tài giới hạn mô hình mối đe dọa ở **bốn tình huống** trong đề cương. Mỗi tình huống ứng với một mắt xích của chuỗi cung ứng mà Chương 2 đã phân tích:
+Đề tài giới hạn mô hình mối đe dọa ở bốn tình huống trong đề cương. Mỗi tình huống ứng với một mắt xích của chuỗi cung ứng mà Chương 2 đã phân tích:
 
 | Mã | Tình huống | Tác nhân / nguyên nhân điển hình | Mắt xích bị ảnh hưởng | Hậu quả nếu không chặn |
 |---|---|---|---|---|
@@ -15,9 +15,9 @@
 | T3 | Image chưa ký, hoặc ký bởi danh tính không tin cậy | Image push tay, bỏ qua pipeline; registry bị chèn image | Registry, triển khai | Chạy mã không đi qua kiểm soát nào |
 | T4 | Image từ nguồn không được phép | `kubectl run --image=docker.io/…`, dùng tag thay digest | Triển khai | Chạy image không rõ nguồn gốc; tag có thể bị trỏ sang nội dung khác |
 
-Ngoài bốn tình huống trên, thiết kế còn phải chống lại các **đường vòng** có thể vô hiệu hóa kiểm soát: giấu image trong init container, dùng chữ ký của một profile khác, làm verifier ngừng hoạt động để được "cho qua", và người triển khai dùng quyền để vào container hay sửa policy. Đây là cơ sở của các ca mở rộng TC06–TC10.
+Ngoài bốn tình huống trên, thiết kế còn phải chống lại các đường vòng có thể vô hiệu hóa kiểm soát: giấu image trong init container, dùng chữ ký của một profile khác, làm verifier ngừng hoạt động để được "cho qua", và người triển khai dùng quyền để vào container hay sửa policy. Đây là cơ sở của các ca mở rộng TC06–TC10.
 
-Yêu cầu thứ năm là **truy vết**: từ một Pod đang chạy phải lần ngược được tới digest, SBOM, báo cáo lỗ hổng và commit nguồn. Khi có CVE mới hay sự cố, đây là điều kiện để trả lời câu hỏi "image nào chứa thành phần này, ai phát hành, từ mã nào".
+Yêu cầu thứ năm là truy vết: từ một Pod đang chạy phải lần ngược được tới digest, SBOM, báo cáo lỗ hổng và commit nguồn. Khi có CVE mới hay sự cố, đây là điều kiện để trả lời câu hỏi "image nào chứa thành phần này, ai phát hành, từ mã nào".
 
 ### 3.1.2. Phạm vi
 
@@ -32,9 +32,9 @@ Yêu cầu thứ năm là **truy vết**: từ một Pod đang chạy phải l�
 | Mã | Yêu cầu | Tiêu chí nghiệm thu |
 |---|---|---|
 | KQ1 | Container hóa một workload mã nguồn mở | Chạy được trên Docker và Kubernetes, có test và health endpoint |
-| KQ2 | CI có các cổng kiểm soát | Test fail, có secret hoặc có Critical đều làm pipeline thất bại và **bỏ qua bước phát hành** |
+| KQ2 | CI có các cổng kiểm soát | Test fail, có secret hoặc có Critical đều làm pipeline thất bại và bỏ qua bước phát hành |
 | KQ3 | SBOM và báo cáo | Tải được artifact, JSON hợp lệ, gắn được với commit và digest image |
-| KQ4 | Ký bằng ECR Managed Signing | Có signing rule; image phát hành có trạng thái `COMPLETE` với đúng profile; pipeline **không** gọi lệnh ký thủ công |
+| KQ4 | Ký bằng ECR Managed Signing | Có signing rule; image phát hành có trạng thái `COMPLETE` với đúng profile; pipeline không gọi lệnh ký thủ công |
 | KQ5 | Admission policy | Image đúng repository + digest + chữ ký tin cậy được nhận; image vi phạm bị từ chối |
 | KQ6 | Bộ kiểm thử | 1 ca hợp lệ + đủ 4 ca bất thường của đề cương, cộng các ca mở rộng |
 | KQ7 | Khả năng tái lập | Có cấu hình, bộ phiên bản, hướng dẫn dựng lại, bằng chứng và mô tả giới hạn |
@@ -59,9 +59,9 @@ Yêu cầu thứ năm là **truy vết**: từ một Pod đang chạy phải l�
 
 Hệ thống gồm hai lớp kiểm soát, nối với nhau bằng chữ ký số:
 
-- **Lớp 1 — CI ("dịch trái"):** ngăn image xấu được *phát hành*. Rẻ và sớm, nhưng chỉ bảo vệ những gì đi qua pipeline.
-- **Lớp 2 — admission:** ngăn image không hợp lệ được *chạy*, áp dụng cho mọi yêu cầu tạo Pod, kể cả khi ai đó gọi `kubectl` trực tiếp mà bỏ qua CI.
-- **Chữ ký là cầu nối giữa hai lớp.** Admission không cần biết CI đã kiểm gì. Nó chỉ cần biết image được ký bởi một danh tính mà **chỉ pipeline** mới dùng được. Danh tính đó là role publisher, chỉ assume được từ nhánh `main` qua OIDC.
+- **Lớp 1 (CI, "dịch trái"):** ngăn image xấu được *phát hành*. Rẻ và sớm, nhưng chỉ bảo vệ những gì đi qua pipeline.
+- **Lớp 2 (admission):** ngăn image không hợp lệ được *chạy*, áp dụng cho mọi yêu cầu tạo Pod, kể cả khi ai đó gọi `kubectl` trực tiếp mà bỏ qua CI.
+- **Chữ ký là cầu nối giữa hai lớp.** Admission không cần biết CI đã kiểm gì. Nó chỉ cần biết image được ký bởi một danh tính mà chỉ pipeline mới dùng được. Danh tính đó là role publisher, chỉ assume được từ nhánh `main` qua OIDC.
 
 Vai trò và giới hạn của từng cơ chế:
 
@@ -76,7 +76,7 @@ Vai trò và giới hạn của từng cơ chế:
 | Policy 2 | Mọi image của Pod có chữ ký hợp lệ của profile tin cậy, chưa bị thu hồi không? | Phụ thuộc tính sẵn sàng của verifier |
 | Admission nói chung | Yêu cầu tạo Pod mới có đáp ứng policy không? | Không gỡ Pod đã chạy trước đó |
 
-> **ECR Managed Signing không đọc kết quả Trivy hay Gitleaks.** Nó ký **mọi** image push vào repository khớp filter. "Chỉ image đạt mới được ký" có được là nhờ pipeline (chỉ push sau khi gate đạt) cộng với phân quyền push (chỉ role publisher được push). Đây là giả định tin cậy quan trọng nhất của thiết kế (mục 3.4.3).
+> **ECR Managed Signing không đọc kết quả Trivy hay Gitleaks.** Nó ký mọi image push vào repository khớp filter. "Chỉ image đạt mới được ký" có được là nhờ pipeline (chỉ push sau khi gate đạt) cộng với phân quyền push (chỉ role publisher được push). Đây là giả định tin cậy quan trọng nhất của thiết kế (mục 3.4.3).
 
 ## 3.4. Ranh giới tin cậy và danh tính
 
@@ -107,24 +107,24 @@ Gộp các đường này lại sẽ gây hai vấn đề. Credential dùng chun
 
 Thiết kế dựa trên các giả định sau. Mỗi giả định là một giới hạn được nêu ở Chương 5:
 
-1. **Danh tính có quyền push vào repo `podinfo` và quyền `signer:SignPayload` trên profile đều tạo được image có chữ ký hợp lệ**, kể cả image chưa quét. Vì vậy quyền này chỉ cấp cho role publisher, và role chỉ dùng được từ pipeline trên nhánh `main`.
-2. **Pipeline và GitHub là đáng tin.** Kẻ chiếm được quyền sửa workflow trên `main` có thể phát hành image tùy ý. Branch protection và việc ghim action theo SHA giảm rủi ro này nhưng không loại bỏ được.
-3. **AWS Signer và ECR là đáng tin**, cùng với root CA của AWS Signer được nạp vào trust store.
-4. **Người quản trị cụm là đáng tin.** Họ có thể tắt policy; thiết kế chỉ ngăn *deployer* làm điều đó.
+1. Danh tính có quyền push vào repo `podinfo` và quyền `signer:SignPayload` trên profile đều tạo được image có chữ ký hợp lệ, kể cả image chưa quét. Vì vậy quyền này chỉ cấp cho role publisher, và role chỉ dùng được từ pipeline trên nhánh `main`.
+2. Pipeline và GitHub là đáng tin. Kẻ chiếm được quyền sửa workflow trên `main` có thể phát hành image tùy ý. Branch protection và việc ghim action theo SHA giảm rủi ro này nhưng không loại bỏ được.
+3. AWS Signer và ECR là đáng tin, cùng với root CA của AWS Signer được nạp vào trust store.
+4. Người quản trị cụm là đáng tin. Họ có thể tắt policy; thiết kế chỉ ngăn *deployer* làm điều đó.
 
 ## 3.5. Thiết kế phân quyền
 
 | Danh tính | Quyền cấp | Lý do |
 |---|---|---|
-| `devsecops-publisher` | Lấy token ECR; push/đọc/xem trạng thái ký **chỉ** trên repo `podinfo`; `signer:SignPayload` **chỉ** trên profile chính | Managed Signing ký dưới danh tính người push, nên publisher cần `SignPayload`; ngoài ra không cần gì khác |
+| `devsecops-publisher` | Lấy token ECR; push/đọc/xem trạng thái ký chỉ trên repo `podinfo`; `signer:SignPayload` chỉ trên profile chính | Managed Signing ký dưới danh tính người push, nên publisher cần `SignPayload`; ngoài ra không cần gì khác |
 | `devsecops-verifier` | Lấy token ECR; đọc manifest/layer/danh sách image của `podinfo`; `signer:GetRevocationStatus` | Đủ để tải chữ ký (OCI referrer) và kiểm thu hồi; không ghi được gì |
 | Deployer (Kubernetes) | Tạo/sửa Deployment, Service trong `app`; đọc Pod, log, event, ReplicaSet; `get services/proxy` | Đủ để triển khai và kiểm tra sau triển khai; không vào được container, không đọc Secret |
-| GitHub Actions | `contents: read` mặc định; `id-token: write` **chỉ** ở job `publish` | Job chạy mã của PR không bao giờ có token OIDC |
+| GitHub Actions | `contents: read` mặc định; `id-token: write` chỉ ở job `publish` | Job chạy mã của PR không bao giờ có token OIDC |
 
-Ba quy tắc chung:
-- **Không dùng wildcard trên resource** khi có ARN cụ thể; `ecr:GetAuthorizationToken` là ngoại lệ vì action này không hỗ trợ giới hạn resource.
-- **Kiểm policy bằng IAM Access Analyzer** trước khi áp.
-- **Xác nhận tối thiểu quyền bằng thực nghiệm**: bỏ thử một quyền, rồi chạy luồng thật để xem có cần không.
+Việc phân quyền tuân theo ba quy tắc:
+- Không dùng wildcard trên resource khi có ARN cụ thể; `ecr:GetAuthorizationToken` là ngoại lệ vì action này không hỗ trợ giới hạn resource.
+- Kiểm policy bằng IAM Access Analyzer trước khi áp.
+- Xác nhận tối thiểu quyền bằng thực nghiệm: bỏ thử một quyền, rồi chạy luồng thật để xem có cần không.
 
 ## 3.6. Thiết kế security gate
 
@@ -135,11 +135,11 @@ Ba quy tắc chung:
 | Unit test | Tất cả pass | Dừng |
 | Gitleaks | 0 finding chưa xử lý, quét toàn lịch sử của commit đang kiểm | Dừng; báo cáo đã che giá trị |
 | SBOM | JSON CycloneDX hợp lệ, `components` > 0, có dependency của ứng dụng | Dừng |
-| Trivy | **0 lỗ hổng Critical**, kể cả lỗ hổng chưa có bản vá | Dừng |
+| Trivy | 0 lỗ hổng Critical, kể cả lỗ hổng chưa có bản vá | Dừng |
 | Scanner / DB | Chạy bình thường | Dừng (lỗi công cụ không được coi là "sạch") |
 | Ký | Đúng profile, trạng thái `COMPLETE` | Không tạo hồ sơ phát hành |
 
-Ngưỡng 0 Critical theo đề cương. Gate **không** dùng `--ignore-unfixed`, vì tùy chọn này bỏ qua lỗ hổng chưa có bản vá và như vậy là nới lỏng yêu cầu. Lỗ hổng High được ghi nhận và phân tích; có thể nâng thành điều kiện chặn sau MVP. Nếu cần ngoại lệ, mỗi ngoại lệ phải có mã CVE, lý do, người duyệt và thời hạn.
+Ngưỡng 0 Critical theo đề cương. Gate không dùng `--ignore-unfixed`, vì tùy chọn này bỏ qua lỗ hổng chưa có bản vá và như vậy là nới lỏng yêu cầu. Lỗ hổng High được ghi nhận và phân tích; có thể nâng thành điều kiện chặn sau MVP. Nếu cần ngoại lệ, mỗi ngoại lệ phải có mã CVE, lý do, người duyệt và thời hạn.
 
 ### 3.6.2. Nguyên tắc thiết kế pipeline
 
@@ -156,7 +156,7 @@ Ngưỡng 0 Critical theo đề cương. Gate **không** dùng `--ignore-unfixed
 
 Thiết kế tách kiểm soát admission thành hai policy độc lập:
 
-| | Policy 1 — nguồn | Policy 2 — chữ ký |
+| Tiêu chí | Policy 1 (nguồn) | Policy 2 (chữ ký) |
 |---|---|---|
 | Câu hỏi | Image có đúng `<account>.dkr.ecr.<region>.amazonaws.com/podinfo@sha256:<64 hex>` không? | Mọi image có chữ ký Notation hợp lệ của profile tin cậy, chưa bị thu hồi không? |
 | Áp cho | Container và init container | Mọi image trong Pod (`imageReferences: ["*"]`) |
@@ -164,16 +164,16 @@ Thiết kế tách kiểm soát admission thành hai policy độc lập:
 | Chặn | TC05 (sai nguồn), TC07 (tag), TC08 (init container) | TC04 (chưa ký), TC06 (sai người ký) |
 | Khi lỗi | Fail-closed | Fail-closed (TC09) |
 
-Tách làm hai có ba lợi ích:
-- **Mỗi lần từ chối chỉ ra đúng một nguyên nhân**, nhờ đó kiểm chứng được "chặn đúng lý do".
-- **Policy 1 không phụ thuộc dịch vụ ngoài**, nên nhanh và không bị ảnh hưởng khi verifier lỗi.
-- **Hai lớp chồng nhau tạo dự phòng.** Policy 2 xác minh cả image ngoài ECR, nên nếu Policy 1 bị cấu hình sai thì image không có chữ ký tin cậy vẫn bị chặn.
+Việc tách thành hai policy có ba lợi ích:
+- Mỗi lần từ chối chỉ ra đúng một nguyên nhân, nhờ đó kiểm chứng được "chặn đúng lý do".
+- Policy 1 không phụ thuộc dịch vụ ngoài, nên nhanh và không bị ảnh hưởng khi verifier lỗi.
+- Hai lớp chồng nhau tạo dự phòng. Policy 2 xác minh cả image ngoài ECR, nên nếu Policy 1 bị cấu hình sai thì image không có chữ ký tin cậy vẫn bị chặn.
 
-Đòi hỏi **digest** thay vì tag là điều kiện để chữ ký có ý nghĩa. Chữ ký gắn với digest; tag có thể bị trỏ sang nội dung khác sau khi đã xác minh.
+Đòi hỏi digest thay vì tag là điều kiện để chữ ký có ý nghĩa. Chữ ký gắn với digest; tag có thể bị trỏ sang nội dung khác sau khi đã xác minh.
 
 ### 3.7.2. Phạm vi và chế độ
 
-- **Chỉ áp cho namespace `app` và `demo`**, không áp cho namespace hệ thống. Áp toàn cụm thì một lỗi của verifier có thể làm hỏng chính Kyverno hay CoreDNS.
+- **Phạm vi:** chỉ áp cho namespace `app` và `demo`, không áp cho namespace hệ thống. Áp toàn cụm thì một lỗi của verifier có thể làm hỏng chính Kyverno hay CoreDNS.
 - **Chế độ Enforce (từ chối), không dùng Audit (chỉ cảnh báo).** Mục tiêu là *ngăn*, không chỉ *phát hiện*.
 - **Fail-closed:** khi verifier không trả lời hoặc trả lời không hợp lệ (kể cả thiếu trường `verified`), yêu cầu bị từ chối. Cái giá là tính sẵn sàng: mọi Pod mới phụ thuộc vào verifier. Đồ án chấp nhận đánh đổi này và kiểm chứng nó bằng TC09.
 - **Trust policy chặt:** mức xác minh `strict`; trust store chỉ chứa root CA của AWS Signer; `trustedIdentities` chỉ có ARN profile chính, không dùng `*`.
@@ -182,20 +182,20 @@ Tách làm hai có ba lợi ích:
 
 | Phương án | Ưu điểm | Nhược điểm | Quyết định |
 |---|---|---|---|
-| **A.** Kyverno + extension `kyverno-notation-aws` | Dùng đúng plugin AWS Signer (danh tính theo ARN profile, kiểm thu hồi); Kyverno đồng thời làm Policy 1 | Extension không còn bản phát hành sạch CVE; upstream sắp lưu trữ; dựa trên `ClusterPolicy` (deprecated) | **Chọn**, tự build và vá (Chương 4) |
-| **B.** Kyverno xác minh Notary native | Không cần thành phần ngoài | Không chạy plugin AWS Signer | Phương án lùi 1 |
-| **C.** Ratify + OPA Gatekeeper | AWS có hướng dẫn chính thức | Thêm hai thành phần, policy viết bằng Rego | Phương án lùi 2 |
+| A. Kyverno + extension `kyverno-notation-aws` | Dùng đúng plugin AWS Signer (danh tính theo ARN profile, kiểm thu hồi); Kyverno đồng thời làm Policy 1 | Extension không còn bản phát hành sạch CVE; upstream sắp lưu trữ; dựa trên `ClusterPolicy` (deprecated) | Chọn, tự build và vá (Chương 4) |
+| B. Kyverno xác minh Notary native | Không cần thành phần ngoài | Không chạy plugin AWS Signer | Phương án lùi 1 |
+| C. Ratify + OPA Gatekeeper | AWS có hướng dẫn chính thức | Thêm hai thành phần, policy viết bằng Rego | Phương án lùi 2 |
 
-Kyverno được **ghim ở 1.19.2** vì extension tích hợp qua `ClusterPolicy`, loại policy đã bị đánh dấu deprecated từ nhánh này. Policy 1 được viết bằng CEL ngay từ đầu, để không phải viết lại khi `ClusterPolicy` bị gỡ.
+Kyverno được ghim ở 1.19.2 vì extension tích hợp qua `ClusterPolicy`, loại policy đã bị đánh dấu deprecated từ nhánh này. Policy 1 được viết bằng CEL ngay từ đầu, để không phải viết lại khi `ClusterPolicy` bị gỡ.
 
 ### 3.7.4. Thiết kế dữ liệu kiểm thử
 
-Để mỗi ca chứng minh đúng một nguyên nhân, ba image cho các ca chữ ký nằm **cùng repository** `podinfo` và chỉ khác trạng thái chữ ký:
+Để mỗi ca chứng minh đúng một nguyên nhân, ba image cho các ca chữ ký nằm cùng repository `podinfo` và chỉ khác trạng thái chữ ký:
 
 | Fixture | Cách tạo | Dùng cho |
 |---|---|---|
-| `D_unsigned` | Push **trước** khi bật signing rule | TC04 |
-| `D_wrongsigner` | Push trước khi bật rule, ký tay bằng **profile B** (không nằm trong trust policy) | TC06 |
+| `D_unsigned` | Push trước khi bật signing rule | TC04 |
+| `D_wrongsigner` | Push trước khi bật rule, ký tay bằng profile B (không nằm trong trust policy) | TC06 |
 | `D_signed` | Push sau khi bật rule, Managed Signing tự ký | TC01, TC09 |
 
 Nếu dùng repository khác cho ca "chưa ký", thì Policy 1 sẽ chặn trước, và không còn chứng minh được việc thiếu chữ ký bị phát hiện. Hai fixture đầu phải tạo trước khi bật signing rule, vì sau đó mọi lần push vào `podinfo` đều được ký thêm bằng profile tin cậy.
@@ -225,7 +225,7 @@ Tag phát hành `sha-<commit12>-run-<run_id>-<attempt>` mang sẵn commit và ru
 | SHA-256 của `image.tar` | Checksum của file archive | `sha256sum image.tar` |
 | Digest trên ECR | Digest của manifest trong registry | Registry trả về sau khi push |
 
-Ba giá trị này **không bằng nhau**. Thiết kế nối chúng bằng *quy trình* (build một lần → chuyển đúng file → push → đọc digest) và ghi cả ba vào `release.json`.
+Ba giá trị này không bằng nhau. Thiết kế nối chúng bằng *quy trình* (build một lần → chuyển đúng file → push → đọc digest) và ghi cả ba vào `release.json`.
 
 ### 3.8.3. Chuỗi truy vết
 
@@ -249,7 +249,7 @@ Ba giá trị này **không bằng nhau**. Thiết kế nối chúng bằng *quy
 | TC10 | Deployer cố vượt quyền | RBAC | `Forbidden` | Mở rộng |
 
 Quy ước bằng chứng:
-- Một lần từ chối chỉ được tính khi có đủ **stderr + exit code + event + log** của thành phần ra quyết định.
+- Một lần từ chối chỉ được tính khi có đủ stderr + exit code + event + log của thành phần ra quyết định.
 - Không dùng PolicyReport, vì nó được sinh bất đồng bộ.
 - Không dùng `ImagePullBackOff`, vì lỗi kéo image không chứng minh admission đã chặn.
 - Mỗi lượt thử admission có một yêu cầu đối chứng hợp lệ và một namespace ngoài phạm vi làm mốc.
@@ -272,13 +272,13 @@ Quy ước bằng chứng:
 | Q12 | Pipeline tự bảo vệ (ghim SHA, quyền theo job, branch protection) | Pipeline là một phần của chuỗi cung ứng | — |
 | Q13 | Triển khai bằng digest từ `release.json` | Cố định nội dung đã scan, ký và xác minh | Triển khai bằng tag |
 
-Chi tiết bối cảnh và trạng thái của từng quyết định: `docs/architecture.md`.
+Bối cảnh và trạng thái của từng quyết định được ghi trong tệp `docs/architecture.md` của repository.
 
 ## 3.11. Tiểu kết
 
 Thiết kế đáp ứng bốn tình huống của đề cương bằng hai lớp kiểm soát bổ sung cho nhau:
-- **Lớp CI** chặn secret và lỗ hổng trước khi image được phát hành.
-- **Lớp admission** chặn image chưa ký, ký sai danh tính, hoặc từ nguồn không được phép trước khi chúng được chạy.
-- **Chữ ký số do ECR Managed Signing tạo ra nối hai lớp**, kết hợp với phân quyền để chỉ pipeline trên `main` mới tạo được chữ ký tin cậy.
+- Lớp CI chặn secret và lỗ hổng trước khi image được phát hành.
+- Lớp admission chặn image chưa ký, ký sai danh tính, hoặc từ nguồn không được phép trước khi chúng được chạy.
+- Chữ ký số do ECR Managed Signing tạo ra nối hai lớp, kết hợp với phân quyền để chỉ pipeline trên `main` mới tạo được chữ ký tin cậy.
 
 Các nguyên tắc xuyên suốt là: tối thiểu quyền, không có credential dài hạn, mặc định từ chối khi không kiểm được, build một lần và triển khai bằng digest. Chương 4 trình bày cách hiện thực thiết kế này.

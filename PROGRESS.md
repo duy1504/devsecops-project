@@ -2,7 +2,7 @@
 
 Đọc file này đầu mỗi phiên. Cập nhật khi xong một giai đoạn hoặc có thay đổi quan trọng (quy tắc trong `CLAUDE.md`).
 
-**Cập nhật lần cuối:** 28/11/2026
+**Cập nhật lần cuối:** 30/11/2026
 **Trạng thái:** ✅ Lập kế hoạch · ✅ Giai đoạn 1 (podinfo, Dockerfile, test, scan local) · ✅ kind + Kyverno 1.19.2 + Policy 1 + RBAC/manifest · ✅ CI `verify` + `policy-test` + branch protection · ✅ AWS (SSO profile `devsecops`) · ✅ **Spike đạt 6.2** (bước 1–10, 20–26/11) · ✅ **Giai đoạn 2–4** (OIDC + `publish` + `deploy.sh`, TC01 trọn luồng, 26/11) · ✅ Đo đạc mục 12.5 · ✅ **TC01–TC10 đều Đạt** · ✅ **Báo cáo đủ** (Ch.1–6, Phụ lục A, B, tài liệu tham khảo, hình) · ✅ **Slide .pptx** · ✅ **Báo cáo Word** · ✅ `demo.sh` đã tập chạy (28/11)
 **Giai đoạn kế tiếp:** hoàn thiện để nộp và bảo vệ — xem danh sách "Việc còn lại" ngay dưới. **Chưa biết hạn nộp / ngày bảo vệ** — hỏi người dùng để xếp lịch.
 
@@ -221,5 +221,6 @@ Các điểm kế hoạch ghi là "mẫu, cần đối chiếu":
 | 28/11/2026 | **Slide bảo vệ** `docs/report/slides/bao-ve-chuoi-cung-ung.pptx` (20 slide: 16 chính + 4 dự phòng, có speaker notes) dựng bằng `build-slides.js` (pptxgenjs, theme + layout + section; Cambria/Calibri). `validate.py` đạt; xuất từng slide bằng PowerPoint để kiểm bằng mắt, sửa 13 lỗi (tiêu đề xuống dòng, chữ đè, chỗ trống, định dạng số). Hình 3.1/3.2/4.1 xuất lại PNG 2x. Chỗ cần điền: họ tên, MSSV, ngày bảo vệ (slide 1). |
 | 28/11/2026 | **Báo cáo Word** `docs/report/word/bao-cao-do-an.docx` (85 trang, A4, Times New Roman 13, giãn 1,5, lề 3/2/2/2 cm): bìa, mục lục (Word cập nhật số trang), danh mục viết tắt, Ch.1–6, tài liệu tham khảo, Phụ lục A, B; Hình 3.1/3.2/4.1 trên trang ngang. Dựng bằng `build-report.js` từ các file .md (bỏ ghi chú biên tập). Kiểm: `validate.py` đạt, xuất PDF qua Word, soát 85 trang, sửa 7 lỗi (hình quá nhỏ, liên kết thô, căn đều giãn chữ ở TLTK, số trang, tab bìa…). Chỗ cần điền (tô vàng): trường, khoa, GVHD, họ tên/MSSV, lớp, địa điểm/thời gian; 5 chỗ chèn ảnh Hình 5.1–5.5. |
 | 28/11/2026 | Dừng phiên theo yêu cầu người dùng. Viết lại điểm dừng 28/11 (việc còn lại, cách dựng lại Word/slide, trạng thái AWS/máy). Tắt Docker Desktop + WSL. |
+| 30/11/2026 | Rà soát Word + slide (nội dung, hình, văn phong). Bỏ ghi chú nội bộ lọt vào bản nộp (link [9] cần kiểm, "việc cần làm trước khi nộp", tham chiếu "kế hoạch mục …", đường dẫn `docs/report/…`); giảm in đậm giữa câu (chỉ giữ nhãn đầu mục), bỏ gạch dài và các câu sáo; bỏ bảng sự cố trùng ở Ch.1 (giữ ở 2.2.1); thêm Bảng 5.1; sửa câu "không có bước nào làm tay trên console AWS" (Identity Center dựng bằng tay). Hình 3.1: nhãn "push" không bị đè, "lỗi" → "không đạt". Slide 5 dựng lại bằng hộp chữ (ảnh Hình 4.1 quá nhỏ khi chiếu); đổi tiêu đề slide 10, 11, 13, 14, 15. Word: trang đầu đánh số La Mã, nội dung bắt đầu trang 1. Dựng lại `.docx`/`.pptx` (bìa và ảnh 5.1–5.5 vẫn chờ người dùng). |
 
 <!-- Mẫu một dòng nhật ký: | dd/mm/yyyy | Giai đoạn · việc đã xong · bằng chứng (đường dẫn) · vấn đề còn mở | -->
