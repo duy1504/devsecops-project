@@ -1,6 +1,4 @@
-# Chương 2. Cơ sở lý thuyết (bản nháp)
-
-> Bản nháp. Mỗi mục kết thúc bằng phần "Áp dụng trong đồ án" để nối lý thuyết với phần triển khai. Trích dẫn `[n]` theo danh mục chung `docs/report/tai-lieu-tham-khao.md` (liên kết đã kiểm 28/11/2026). Trước khi nộp: thêm hình minh họa.
+# Chương 2. Cơ sở lý thuyết
 
 ## 2.1. DevOps, CI/CD và DevSecOps
 

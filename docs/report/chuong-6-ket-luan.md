@@ -1,6 +1,4 @@
-# Chương 6. Kết luận và hướng phát triển (bản nháp)
-
-> Bản nháp. Số liệu dẫn lại từ Chương 5.
+# Chương 6. Kết luận và hướng phát triển
 
 ## 6.1. Kết luận
 

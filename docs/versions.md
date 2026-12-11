@@ -55,7 +55,7 @@ Hệ quả cho đồ án:
 
 ### 2b. `kyverno-notation-aws` — đánh giá ngày 17/11/2026
 
-**Đã chốt (người dùng chọn 17/11/2026): tự build từ `main`** bằng `scripts/build-notation-ext.sh`.
+**Đã chốt (17/11/2026): tự build từ `main`** bằng `scripts/build-notation-ext.sh`.
 
 | Bản dùng cho đồ án | Giá trị |
 |---|---|

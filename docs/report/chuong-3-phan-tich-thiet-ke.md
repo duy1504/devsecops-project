@@ -1,6 +1,4 @@
-# Chương 3. Phân tích và thiết kế (bản nháp)
-
-> Bản nháp. Chương này trình bày vì sao hệ thống được thiết kế như vậy; cách cài đặt nằm ở Chương 4, kết quả kiểm chứng ở Chương 5. Nguồn: `docs/architecture.md`. Hình vẽ ở `figures/` (SVG; bản PNG để chèn vào Word/slide).
+# Chương 3. Phân tích và thiết kế
 
 ## 3.1. Phân tích bài toán
 

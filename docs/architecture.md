@@ -168,7 +168,7 @@ Mỗi mục: **bối cảnh → quyết định → lý do → thay thế đã c
   - Action ghim **commit SHA**; Gitleaks, Syft, Trivy, Kyverno CLI cài từ binary ghim phiên bản + SHA-256 (không dùng image hay action `latest`).
   - Job `verify` không có `id-token`; không `pull_request_target`.
   - Upload báo cáo luôn chạy (`if: always()`), còn bước lưu image đã duyệt chỉ chạy khi mọi gate đạt và là push vào `main`.
-  - Repo **public** (người dùng chọn 17/11) để dùng branch protection và Code Scanning miễn phí; đã rà không có secret hay account thật trước khi công khai.
+  - Repo **public** (chọn ngày 17/11) để dùng branch protection và Code Scanning miễn phí; đã rà không có secret hay account thật trước khi công khai.
 - **Lý do:** bài học tj-actions/changed-files (2025) — chính pipeline là một phần của chuỗi cung ứng.
 - **Trạng thái:** ✅ (branch protection kiểm qua API; secret scanning + push protection bật).
 
