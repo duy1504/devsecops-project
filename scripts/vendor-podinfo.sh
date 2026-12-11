@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lấy mã nguồn podinfo tại tag đã ghim vào app/ (kế hoạch mục 7.1). Ghi nguồn gốc ở docs/upstream.md.
+# Lấy mã nguồn podinfo tại tag đã ghim vào app/. Ghi nguồn gốc ở docs/upstream.md.
 # Dùng `git archive` để chỉ lấy file được theo dõi, không kéo theo .git. Chạy lại = thay toàn bộ app/.
 set -euo pipefail
 

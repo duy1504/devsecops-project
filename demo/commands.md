@@ -14,7 +14,7 @@ bash scripts/demo.sh trace                # Pod → digest → tag ECR + chữ k
 
 Phần dưới đây là lệnh tạo lại TC02/TC03 bằng PR từ nhánh demo (đã có bằng chứng; buổi demo chỉ mở lại run cũ).
 
-Chạy trong **PowerShell** tại `C:\Teo\DevOps` cho git/gh (xem quy tắc 9 trong `CLAUDE.md`). Chạy trong **WSL** cho docker/trivy/kubectl. `main` đã bật branch protection: mọi thay đổi phải qua PR, và hai check `verify` + `policy-test` phải đạt.
+Chạy trong **PowerShell** tại `C:\Teo\DevOps` cho git/gh (Git Credential Manager dùng đường dẫn Windows). Chạy trong **WSL** cho docker/trivy/kubectl. `main` đã bật branch protection: mọi thay đổi phải qua PR, và hai check `verify` + `policy-test` phải đạt.
 
 Biến dùng chung (PowerShell):
 

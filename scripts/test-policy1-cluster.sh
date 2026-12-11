@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Chạy các ca Policy 1 trên cụm, lưu bằng chứng (stderr + exit code + event + log) vào reports/admission/<thời điểm>/.
-# Kế hoạch mục 11.5, 12. Bằng chứng deny KHÔNG dựa vào PolicyReport hay ImagePullBackOff.
+# Bằng chứng deny KHÔNG dựa vào PolicyReport hay ImagePullBackOff.
 # Cần: ECR_IMAGE, APP_DIGEST (sha256:<64 hex>). Trước khi có ECR thật có thể dùng giá trị giả cho logic admission.
 set -uo pipefail
 export PATH="$HOME/.local/bin:$PATH"

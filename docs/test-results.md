@@ -1,6 +1,6 @@
 # Kết quả kiểm thử
 
-Theo kế hoạch mục 12. Chỉ ghi số liệu từ lần chạy thật; bằng chứng chọn lọc nằm trong `docs/evidence/`. Thư mục bằng chứng đặt tên theo thời điểm **UTC**; giờ Việt Nam = UTC+7.
+Chỉ ghi số liệu từ lần chạy thật; bằng chứng chọn lọc nằm trong `docs/evidence/`. Thư mục bằng chứng đặt tên theo thời điểm **UTC**; giờ Việt Nam = UTC+7.
 
 **Cập nhật:** 26/11/2026 (chiều). ECR, Managed Signing, Policy 2 và job `publish` (OIDC) đã chạy với AWS thật; **TC01 đạt trọn luồng** từ commit trên `main` tới Pod.
 

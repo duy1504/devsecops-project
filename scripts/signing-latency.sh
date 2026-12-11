@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Độ trễ ký của ECR Managed Signing (kế hoạch mục 12.5), không phụ thuộc chu kỳ poll của wait-signature.sh:
+# Độ trễ ký của ECR Managed Signing, không phụ thuộc chu kỳ poll của wait-signature.sh:
 #   độ trễ = imagePushedAt(artifact chữ ký) − imagePushedAt(image)   (thời điểm ECR ghi nhận, độ phân giải theo API)
 # Kèm signingTime trong chữ ký Notation và profile đã ký. Chỉ đọc. Chạy trên WSL: bash scripts/signing-latency.sh
 # Phạm vi: image tag sha-* (do pipeline phát hành) và signed-baseline (spike). Fixture ký tay (profile B) liệt kê để đối chiếu.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GitHub OIDC provider + role publisher (kế hoạch mục 8.4, 8.5). Chạy trên WSL bằng phiên SSO quản trị lab.
+# GitHub OIDC provider + role publisher. Chạy trên WSL bằng phiên SSO quản trị lab.
 # Publisher: push vào ECR repo podinfo + signer:SignPayload trên profile chính (Managed Signing ký dưới danh tính
 # người push). Không sửa IAM, signing rule, không xóa image, không có quyền Kubernetes.
 # Trust: chỉ job của repo này trên nhánh main. Repo bật "immutable subject claims" nên claim sub có dạng

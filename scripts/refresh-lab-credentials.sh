@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Làm mới credential trên kind (kế hoạch mục 2.4, 10.1). Chạy trước mỗi buổi làm việc/demo.
+# Làm mới credential trên kind. Chạy trước mỗi buổi làm việc/demo.
 #  1. Assume role verifier (chỉ đọc ECR podinfo + signer:GetRevocationStatus) → phiên ≤ 1 giờ (role chaining từ SSO).
 #  2. Secret verifier-aws-credentials cho extension → rollout restart extension (nếu đã cài).
 #  3. Token ECR (lấy bằng chính role verifier, chỉ đọc) → Secret ecr-pull ở namespace app, demo; gắn vào SA default.

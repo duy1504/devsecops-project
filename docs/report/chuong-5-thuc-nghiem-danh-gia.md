@@ -1,6 +1,6 @@
 # Chương 5. Thực nghiệm và đánh giá (bản nháp)
 
-> Bản nháp theo dàn ý `KE_HOACH_DO_AN_FINAL.md` mục 15. Mọi số liệu lấy từ lần chạy thật, ghi trong `docs/test-results.md`; bằng chứng gốc nằm trong `docs/evidence/` (đã che account ID AWS). Thời gian ghi theo UTC (giờ Việt Nam = UTC+7). Trước khi nộp: thêm ảnh chụp GitHub Actions, ECR console và terminal vào các vị trí "Hình 5.x".
+> Bản nháp. Mọi số liệu lấy từ lần chạy thật, ghi trong `docs/test-results.md`; bằng chứng gốc nằm trong `docs/evidence/` (đã che account ID AWS). Thời gian ghi theo UTC (giờ Việt Nam = UTC+7). Trước khi nộp: thêm ảnh chụp GitHub Actions, ECR console và terminal vào các vị trí "Hình 5.x".
 
 ## 5.1. Mục tiêu và phương pháp thực nghiệm
 

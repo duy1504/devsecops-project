@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Spike bước 6–7 (kế hoạch mục 6.1): build image thứ ba khác nội dung → push → Managed Signing tự ký
+# Spike bước 6–7: build image thứ ba khác nội dung → push → Managed Signing tự ký
 # → chờ COMPLETE đúng profile → notation verify phải thành công (và 2 fixture vẫn bị từ chối).
 # Không có lệnh ký thủ công trong script này.
 set -euo pipefail

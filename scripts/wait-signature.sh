@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Chờ ECR Managed Signing ký xong ĐÚNG profile mong đợi (kế hoạch mục 8.6).
+# Chờ ECR Managed Signing ký xong ĐÚNG profile mong đợi.
 # Chỉ COMPLETE của đúng profile mới đạt; FAILED, thiếu status, lỗi API hay hết giờ đều fail.
 # COMPLETE chỉ xác nhận chữ ký đã được TẠO; vẫn phải xác minh bằng Notation/admission.
 set -euo pipefail

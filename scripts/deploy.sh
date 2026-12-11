@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Triển khai podinfo bằng DIGEST từ release.json lên kind (kế hoạch mục 10.4). Chạy trên WSL:
+# Triển khai podinfo bằng DIGEST từ release.json lên kind. Chạy trên WSL:
 #   bash scripts/deploy.sh reports/release/<run-id>/release.json
 # - Image chỉ lấy từ release.json của run thành công (không tự gõ tag); account ID trong file đã bị che
 #   (<ACCOUNT_ID>, repo public) → ghép lại bằng giá trị local và đối chiếu với cấu hình (aws-env.sh).

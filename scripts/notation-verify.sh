@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Xác minh chữ ký bằng Notation CLI theo trust policy CHỈ tin profile chính (kế hoạch mục 6.1 bước 4, 7; mục 8.7).
+# Xác minh chữ ký bằng Notation CLI theo trust policy CHỈ tin profile chính.
 #   D_UNSIGNED, D_WRONGSIGNER  → phải THẤT BẠI (mặc định đọc reports/spike/fixtures.env)
 #   D_SIGNED (nếu đặt)         → phải THÀNH CÔNG
 # Đối chứng: tạm tin profile B → D_WRONGSIGNER phải THÀNH CÔNG, chứng minh lần thất bại ở trên là do sai

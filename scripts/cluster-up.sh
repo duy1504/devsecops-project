@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dựng cụm kind + Kyverno đã ghim phiên bản (kế hoạch mục 10.1, 11.1). Chạy lại an toàn (idempotent).
+# Dựng cụm kind + Kyverno đã ghim phiên bản. Chạy lại an toàn (idempotent).
 # Phiên bản và nguồn: docs/versions.md.
 set -euo pipefail
 export PATH="$HOME/.local/bin:$PATH"

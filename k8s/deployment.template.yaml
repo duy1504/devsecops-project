@@ -1,5 +1,4 @@
 # Render: envsubst '${APP_IMAGE_REF}' (scripts/deploy.sh). APP_IMAGE_REF = <ECR_IMAGE>@sha256:<digest> lấy từ release.json.
-# Kế hoạch mục 10.3.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

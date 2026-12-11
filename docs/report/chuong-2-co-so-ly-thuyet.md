@@ -1,6 +1,6 @@
 # Chương 2. Cơ sở lý thuyết (bản nháp)
 
-> Bản nháp theo dàn ý `KE_HOACH_DO_AN_FINAL.md` mục 15. Mỗi mục kết thúc bằng phần "Áp dụng trong đồ án" để nối lý thuyết với phần triển khai. Trích dẫn `[n]` theo danh mục chung `docs/report/tai-lieu-tham-khao.md` (liên kết đã kiểm 28/11/2026). Trước khi nộp: thêm hình minh họa.
+> Bản nháp. Mỗi mục kết thúc bằng phần "Áp dụng trong đồ án" để nối lý thuyết với phần triển khai. Trích dẫn `[n]` theo danh mục chung `docs/report/tai-lieu-tham-khao.md` (liên kết đã kiểm 28/11/2026). Trước khi nộp: thêm hình minh họa.
 
 ## 2.1. DevOps, CI/CD và DevSecOps
 

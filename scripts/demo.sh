@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lệnh demo buổi bảo vệ (kế hoạch mục 16.1; lời dẫn: docs/report/phu-luc-b-kich-ban-demo.md). Chạy trên WSL.
+# Lệnh demo buổi bảo vệ (lời dẫn: docs/report/phu-luc-b-kich-ban-demo.md). Chạy trên WSL.
 #   bash scripts/demo.sh check         # điều kiện trước demo (credential, extension, policy)
 #   bash scripts/demo.sh tc01          # Pod đang chạy đúng digest + /version + release.json
 #   bash scripts/demo.sh tc04          # Pod dùng image CHƯA KÝ (đúng repo + digest) → Policy 2 từ chối

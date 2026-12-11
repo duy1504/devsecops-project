@@ -1,6 +1,6 @@
 # Chương 6. Kết luận và hướng phát triển (bản nháp)
 
-> Bản nháp theo dàn ý `KE_HOACH_DO_AN_FINAL.md` mục 15. Số liệu dẫn lại từ Chương 5.
+> Bản nháp. Số liệu dẫn lại từ Chương 5.
 
 ## 6.1. Kết luận
 

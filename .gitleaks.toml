@@ -1,4 +1,4 @@
-# Cấu hình Gitleaks của đồ án (kế hoạch mục 5, 9). Dùng chung cho local và CI.
+# Cấu hình Gitleaks của đồ án. Dùng chung cho local và CI.
 title = "devsecops-project"
 
 # Giữ toàn bộ rule mặc định của Gitleaks

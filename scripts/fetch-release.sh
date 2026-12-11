@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Tải hồ sơ phát hành (artifact release-<run>-<attempt>) của một run THÀNH CÔNG trên main (kế hoạch mục 10.4 bước 1).
-# Chạy bằng Git Bash/Windows (gh + Git Credential Manager), không chạy trong WSL (CLAUDE.md quy tắc 9).
+# Tải hồ sơ phát hành (artifact release-<run>-<attempt>) của một run THÀNH CÔNG trên main.
+# Chạy bằng Git Bash/Windows (gh + Git Credential Manager), không chạy trong WSL (helper xác thực dùng đường dẫn Windows).
 #   bash scripts/fetch-release.sh            # run thành công mới nhất của push vào main
 #   bash scripts/fetch-release.sh <run-id>
 # Kết quả: reports/release/<run-id>/release.json → dùng cho scripts/deploy.sh trên WSL.

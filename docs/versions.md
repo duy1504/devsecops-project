@@ -31,7 +31,7 @@ Cài vào `~/.local` (không cần sudo), kiểm tra SHA-256 trước khi cài; 
 | jq | 1.8.2 | `b1c22172…1495870f` — khớp `sha256sum.txt` | 17/11/2026 |
 | Trivy | 0.76.2 | `bc0fc726…54089fdbf` — khớp `trivy_0.76.2_checksums.txt`; thời điểm DB ghi khi scan | 17/11/2026 |
 | Syft | 1.56.0 | như mục 1 | 17/11/2026 |
-| Gitleaks | 8.30.1 | `551f6fc8…3f2470eb` — khớp `gitleaks_8.30.1_checksums.txt`. Workflow dùng đúng 8.30.1 (kế hoạch mục 9.4 ghi `v8.21.2` chỉ là ví dụ) | 17/11/2026 |
+| Gitleaks | 8.30.1 | `551f6fc8…3f2470eb` — khớp `gitleaks_8.30.1_checksums.txt`. Workflow dùng đúng 8.30.1 (bản kế hoạch ban đầu ghi `v8.21.2` chỉ là ví dụ) | 17/11/2026 |
 | Notation CLI | 1.3.2 | `e1a0f060…cbb6dfe5` — khớp `notation_1.3.2_checksums.txt` | 17/11/2026 |
 | AWS Signer Notation plugin | 1.0.2292 | `f8efa548…1a26c7b9` (link `latest`, ghim hash lúc tải); `notation plugin ls` báo capabilities ENVELOPE, TRUSTED_IDENTITY, REVOCATION_CHECK | 17/11/2026 |
 | Kyverno CLI | v1.19.2 | như mục 1 | 17/11/2026 |

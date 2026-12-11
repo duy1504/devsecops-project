@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Render và áp Policy 1 (allowed-image) lên cụm hiện tại (kế hoạch mục 11.2).
+# Render và áp Policy 1 (allowed-image) lên cụm hiện tại.
 # Bắt buộc ECR_IMAGE (= <account>.dkr.ecr.<region>.amazonaws.com/podinfo, mục 4.3). Policy 2 thêm khi spike đạt.
 set -euo pipefail
 export PATH="$HOME/.local/bin:$PATH"
 cd "$(dirname "$0")/.."
-: "${ECR_IMAGE:?Cần đặt ECR_IMAGE (kế hoạch mục 4.3)}"
+: "${ECR_IMAGE:?Cần đặt ECR_IMAGE (source scripts/aws-env.sh)}"
 [[ "$ECR_IMAGE" =~ ^[0-9]{12}\.dkr\.ecr\.[a-z0-9-]+\.amazonaws\.com/podinfo$ ]] \
   || { echo "ECR_IMAGE sai định dạng: $ECR_IMAGE" >&2; exit 1; }
 

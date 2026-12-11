@@ -1,4 +1,4 @@
-# podinfo — build từ source tại tag đã ghim (app/, xem docs/upstream.md). Kế hoạch mục 7.2.
+# podinfo — build từ source tại tag đã ghim (app/, xem docs/upstream.md).
 # Base image ghim theo digest (index đa kiến trúc; build luôn dùng --platform linux/amd64). Nguồn: docs/versions.md.
 # GO_VERSION theo dòng `go` trong app/go.mod (6.17.0 yêu cầu go 1.27.0).
 FROM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder

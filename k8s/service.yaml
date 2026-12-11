@@ -1,4 +1,4 @@
-# ClusterIP + kubectl port-forward khi demo (tránh chi phí LoadBalancer). Kế hoạch mục 10.3.
+# ClusterIP + kubectl port-forward khi demo (tránh chi phí LoadBalancer).
 apiVersion: v1
 kind: Service
 metadata:

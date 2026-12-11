@@ -1,4 +1,4 @@
-# Pipeline bảo mật chuỗi cung ứng (kế hoạch mục 9): verify + policy-test (không quyền AWS) → publish (OIDC, chỉ main).
+# Pipeline bảo mật chuỗi cung ứng: verify + policy-test (không quyền AWS) → publish (OIDC, chỉ main).
 # Không có job deploy: đồ án chạy kind, triển khai bằng scripts/deploy.sh từ release.json (mục 9.4 ghi chú, 10.4).
 # Action ghim theo commit SHA đầy đủ; công cụ CLI ghim phiên bản + SHA-256 (nguồn: docs/versions.md).
 name: secure-supply-chain

@@ -1,5 +1,5 @@
 # app: workload ứng dụng (deployer được quản lý). demo: chỉ cho ca kiểm thử TC04–TC09 (quản trị lab chạy).
-# Policy chỉ match hai namespace này (kế hoạch mục 10.1, 11.1).
+# Policy chỉ match hai namespace này.
 apiVersion: v1
 kind: Namespace
 metadata:

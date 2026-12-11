@@ -1,4 +1,4 @@
-# Secret & credential — không bao giờ commit (CLAUDE.md, quy tắc 8)
+# Secret & credential — không bao giờ commit
 .env
 .env.*
 *.pem
@@ -24,6 +24,12 @@ policies/rendered/
 
 # Cài đặt cục bộ của Claude Code
 .claude/settings.local.json
+
+# Ghi chú làm việc cá nhân (giữ trên máy, không đưa lên repo)
+CLAUDE.md
+PROGRESS.md
+KE_HOACH_DO_AN_FINAL.md
+Dự kiến.txt
 
 # OS / editor
 Thumbs.db
