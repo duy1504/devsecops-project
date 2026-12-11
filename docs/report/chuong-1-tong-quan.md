@@ -1,6 +1,4 @@
-# Chương 1. Tổng quan (bản nháp)
-
-> Bản nháp, theo đề cương môn học. Trước khi nộp: đối chiếu trích dẫn các sự cố ở mục 1.1 với nguồn gốc (danh mục tài liệu tham khảo cuối báo cáo).
+# Chương 1. Tổng quan
 
 ## 1.1. Bối cảnh và lý do chọn đề tài
 
