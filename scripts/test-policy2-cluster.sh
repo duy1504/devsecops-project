@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Spike bước 9 + TC01/TC04/TC06/TC09 trên kind (kế hoạch mục 6.1, 6.2, 12). Bằng chứng: stderr + exit code + event + log.
+# Spike bước 9 + TC01/TC04/TC06/TC09 trên kind. Bằng chứng: stderr + exit code + event + log.
 # Bằng chứng deny KHÔNG dựa vào PolicyReport hay ImagePullBackOff.
 # Cần: Policy 1 (ECR_IMAGE thật) + Policy 2 + extension đã cài; credential verifier còn hạn (refresh-lab-credentials.sh).
 set -uo pipefail

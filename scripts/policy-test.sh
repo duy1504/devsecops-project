@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Test offline Policy 1 bằng Kyverno CLI (kế hoạch mục 11.4). Dùng chung cho local và job policy-test.
+# Test offline Policy 1 bằng Kyverno CLI. Dùng chung cho local và job policy-test.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # Giá trị giả cố định cho test offline (account ví dụ của tài liệu AWS); chỉ ghi đè khi thật sự cần

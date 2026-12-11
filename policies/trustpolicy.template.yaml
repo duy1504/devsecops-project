@@ -1,4 +1,4 @@
-# TrustPolicy cho extension kyverno-notation-aws (kế hoạch mục 11.3).
+# TrustPolicy cho extension kyverno-notation-aws.
 # Cùng scope / identity / trust store với trust policy Notation CLI của scripts/notation-verify.sh.
 # Render: envsubst '${ECR_IMAGE} ${SIGNING_PROFILE_ARN}'. Profile B (podinfo_wrong_signer) KHÔNG được có ở đây.
 apiVersion: notation.nirmata.io/v1alpha1

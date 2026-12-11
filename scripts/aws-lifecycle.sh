@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lifecycle policy cho repo podinfo (kế hoạch mục 8.1): chỉ chọn tag phát hành tiền tố sha-.
+# Lifecycle policy cho repo podinfo: chỉ chọn tag phát hành tiền tố sha-.
 # Fixture (unsigned-baseline, wrong-signer-baseline, signed-baseline) và chữ ký (referrer không tag) không khớp rule.
 # Xem trước (preview) rồi mới áp; dừng nếu preview chọn bất kỳ image nào không có tag sha-.
 set -euo pipefail

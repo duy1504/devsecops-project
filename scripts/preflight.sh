@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kiểm tra trước buổi làm việc/demo + chụp bộ phiên bản đang chạy thật (kế hoạch mục 6.1 bước 10, 16.1).
+# Kiểm tra trước buổi làm việc/demo + chụp bộ phiên bản đang chạy thật.
 # Chỉ ĐỌC: không sửa AWS, cụm hay GitHub. Chạy trên WSL: bash scripts/preflight.sh
 # Kết quả: reports/preflight/<TS>/ (summary.txt + versions.json, đã che account ID). Exit ≠ 0 nếu có mục SAI.
 set -uo pipefail

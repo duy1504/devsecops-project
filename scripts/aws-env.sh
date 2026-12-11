@@ -1,4 +1,4 @@
-# Biến cấu hình thống nhất (kế hoạch mục 4.3). Dùng: source scripts/aws-env.sh
+# Biến cấu hình thống nhất. Dùng: source scripts/aws-env.sh
 # Không ghi account ID vào repo: lấy từ STS lúc chạy.
 export PATH="$HOME/.local/bin:$PATH"
 # Máy lab dùng profile SSO; CI (OIDC) đã có credential qua biến môi trường nên không đặt profile.

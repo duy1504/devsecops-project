@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Spike bước 2–3 (kế hoạch mục 6.1): tạo fixture D_unsigned và D_wrongsigner TRƯỚC khi bật Managed Signing.
+# Spike bước 2–3: tạo fixture D_unsigned và D_wrongsigner TRƯỚC khi bật Managed Signing.
 #  - unsigned-baseline     : push, KHÔNG ký                     → TC04
 #  - wrong-signer-baseline : push, ký tay bằng profile B          → TC06
 # Từ chối chạy nếu registry đã có signing configuration (image push lên sẽ bị ký tự động).

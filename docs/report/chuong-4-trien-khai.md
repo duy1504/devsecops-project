@@ -1,6 +1,6 @@
 # Chương 4. Triển khai (bản nháp)
 
-> Bản nháp theo dàn ý `KE_HOACH_DO_AN_FINAL.md` mục 15. Mọi cấu hình trích trong chương lấy nguyên từ repo `duy1504/devsecops-project` (nhánh `main`). Phiên bản và hash chi tiết nằm ở `docs/versions.md`; kết quả kiểm thử ở Chương 5. Account ID AWS được thay bằng `<ACCOUNT_ID>`. Hình vẽ ở `figures/`. Trước khi nộp: thêm ảnh chụp các màn hình cấu hình nếu cần.
+> Bản nháp. Mọi cấu hình trích trong chương lấy nguyên từ repo `duy1504/devsecops-project` (nhánh `main`). Phiên bản và hash chi tiết nằm ở `docs/versions.md`; kết quả kiểm thử ở Chương 5. Account ID AWS được thay bằng `<ACCOUNT_ID>`. Hình vẽ ở `figures/`. Trước khi nộp: thêm ảnh chụp các màn hình cấu hình nếu cần.
 
 ## 4.1. Tổng quan
 

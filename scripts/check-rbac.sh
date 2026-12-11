@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TC10 (phần auth can-i): deployer chỉ có quyền tối thiểu (k8s/rbac.yaml, kế hoạch mục 10.2).
+# TC10 (phần auth can-i): deployer chỉ có quyền tối thiểu (k8s/rbac.yaml).
 # Dòng đầu phải "yes", mọi dòng còn lại phải "no". Thoát 1 nếu sai.
 set -uo pipefail
 D=(--as=deployer --as-group=devsecops-deployers)
@@ -26,7 +26,7 @@ check no  "patch deployments -n demo"                  patch deployments -n demo
 check no  "patch deployments -n kube-system"           patch deployments -n kube-system
 check no  "update validatingwebhookconfigurations"     update validatingwebhookconfigurations
 
-# Yêu cầu THẬT bằng impersonation (kế hoạch mục 12.3): phải bị API server trả Forbidden.
+# Yêu cầu THẬT bằng impersonation: phải bị API server trả Forbidden.
 # Dùng --dry-run=server cho thao tác ghi: RBAC được kiểm trước bước dry-run nên Forbidden vẫn là thật,
 # và nếu lỡ được phép thì cũng không thay đổi cụm. Impersonation chạy từ kubeconfig quản trị của kind.
 echo

@@ -1,4 +1,4 @@
-# Policy 2 – xác minh chữ ký AWS Signer qua extension kyverno-notation-aws (kế hoạch mục 11.3, phương án A).
+# Policy 2 – xác minh chữ ký AWS Signer qua extension kyverno-notation-aws (phương án A).
 # Hiệu chỉnh từ configs/samples/validate-policy.yaml của upstream (main@58b210b):
 #   - chỉ match Pod CREATE/UPDATE trong namespace app, demo; background tắt
 #   - failurePolicy Fail: extension lỗi/không trả lời → từ chối (fail-closed)

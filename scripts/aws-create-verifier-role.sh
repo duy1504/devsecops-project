@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Role verifier cho kind (kế hoạch mục 2.4, 8.4, 10.1): chỉ đọc ECR repo podinfo + signer:GetRevocationStatus.
+# Role verifier cho kind: chỉ đọc ECR repo podinfo + signer:GetRevocationStatus.
 # Chỉ phiên SSO AdministratorAccess của account lab được assume (credential ngắn hạn, role chaining ≤ 1 giờ).
 # Không push, không SignPayload, không sửa profile. Chạy lại an toàn: cập nhật trust + inline policy.
 set -euo pipefail

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Spike bước 5 (kế hoạch mục 6.1, 8.2, 8.3): tạo signing profile chính + bật ECR Managed Signing cho đúng repo podinfo.
+# Spike bước 5: tạo signing profile chính + bật ECR Managed Signing cho đúng repo podinfo.
 # - Filter là đúng tên repo, không có '*' (WILDCARD_MATCH không có '*' = khớp chính xác).
 # - Profile B không được nằm trong rule.
 # - Dừng nếu registry đã có signing configuration (phải hợp nhất bằng tay, không ghi đè).

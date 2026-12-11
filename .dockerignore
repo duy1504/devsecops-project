@@ -1,9 +1,5 @@
 # Chỉ cần app/ cho build. Không loại nhầm source hay go.sum.
-.git
-.github
-.claude
-.env
-.env.*
+.*
 *.pem
 *.key
 *.tar
@@ -21,4 +17,4 @@ demo/
 scripts/
 *.md
 !app/**/*.md
-Dự kiến.txt
+*.txt

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Spike bước 1 (kế hoạch mục 6.1, 8.1): tạo ECR repo podinfo, tag IMMUTABLE, mã hóa KMS.
+# Spike bước 1: tạo ECR repo podinfo, tag IMMUTABLE, mã hóa KMS.
 # KHÔNG bật signing rule ở đây (fixture phải tạo trước). Chạy lại an toàn.
 set -euo pipefail
 cd "$(dirname "$0")/.."

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Thời gian từng bước của job verify và publish trên các run GitHub Actions (kế hoạch mục 12.5).
+# Thời gian từng bước của job verify và publish trên các run GitHub Actions.
 # Dùng: bash scripts/ci-metrics.sh [số run tối đa]   (cần gh đã đăng nhập; mặc định 30 run gần nhất)
 # In CSV: run_id,sự kiện,nhánh,job,kết luận job,bước,giây — rồi bảng n/min/trung bình/max cho các job thành công.
 # Chạy được trên Git Bash (không cần jq: dùng gh --jq).

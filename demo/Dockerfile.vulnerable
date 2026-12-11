@@ -1,4 +1,4 @@
-# Fixture TC03 — image CỐ Ý có CVE Critical để chứng minh gate Trivy chặn được (kế hoạch mục 12.2).
+# Fixture TC03 — image CỐ Ý có CVE Critical để chứng minh gate Trivy chặn được.
 # KHÔNG dùng để phát hành. CI không build file này trên main; ca demo dùng nhánh demo/critical-cve
 # thay Dockerfile gốc bằng file này rồi mở PR (scripts/tc03-prepare-branch.sh).
 #

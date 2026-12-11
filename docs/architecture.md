@@ -1,6 +1,6 @@
 # Kiến trúc và các quyết định thiết kế
 
-Tài liệu ghi lại kiến trúc của đồ án và lý do của từng quyết định. Phần nền tảng lấy từ `KE_HOACH_DO_AN_FINAL.md` (mục 2, 3.4). Phần quyết định phát sinh khi triển khai ghi rõ ngày và bằng chứng. Phiên bản và hash nằm trong `docs/versions.md`; kết quả kiểm thử nằm trong `docs/test-results.md`.
+Tài liệu ghi lại kiến trúc của đồ án và lý do của từng quyết định. Phần nền tảng lấy từ kế hoạch ban đầu của đồ án (kiến trúc và các quyết định đã chốt trước khi triển khai). Phần quyết định phát sinh khi triển khai ghi rõ ngày và bằng chứng. Phiên bản và hash nằm trong `docs/versions.md`; kết quả kiểm thử nằm trong `docs/test-results.md`.
 
 **Cập nhật:** 28/11/2026. **Mọi thành phần đã triển khai và chạy thật** (ECR, Managed Signing, job `publish` qua OIDC, Policy 1 + Policy 2 trên kind); TC01–TC10 đều Đạt (`docs/test-results.md`). Báo cáo: Chương 3 (thiết kế), Chương 4 (triển khai) trong `docs/report/`.
 

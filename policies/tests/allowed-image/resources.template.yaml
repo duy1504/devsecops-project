@@ -1,4 +1,4 @@
-# Pod mẫu cho test offline Policy 1 (kế hoạch mục 11.4). ${ECR_IMAGE} là giá trị giả cố định khi test.
+# Pod mẫu cho test offline Policy 1. ${ECR_IMAGE} là giá trị giả cố định khi test.
 # Digest chỉ cần đúng định dạng 64 hex; không cần tồn tại trên registry (test offline không pull).
 apiVersion: v1
 kind: Pod

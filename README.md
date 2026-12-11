@@ -36,7 +36,6 @@ Chi tiết và bằng chứng: [`docs/test-results.md`](docs/test-results.md), [
 | [`docs/architecture.md`](docs/architecture.md) | Kiến trúc, ranh giới tin cậy, các quyết định và lý do |
 | [`docs/versions.md`](docs/versions.md) | Bộ phiên bản đã chốt, kèm SHA-256/digest |
 | [`docs/test-results.md`](docs/test-results.md) | Kết quả từng ca, số liệu đo, vấn đề phát hiện |
-| [`KE_HOACH_DO_AN_FINAL.md`](KE_HOACH_DO_AN_FINAL.md) | Kế hoạch chi tiết |
 
 ## Cấu trúc
 

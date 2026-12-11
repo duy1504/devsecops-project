@@ -1,6 +1,6 @@
 # Chương 3. Phân tích và thiết kế (bản nháp)
 
-> Bản nháp theo dàn ý `KE_HOACH_DO_AN_FINAL.md` mục 15. Chương này trình bày vì sao hệ thống được thiết kế như vậy; cách cài đặt nằm ở Chương 4, kết quả kiểm chứng ở Chương 5. Nguồn: kế hoạch mục 1–2, 8.4, 9, 11, 12 và `docs/architecture.md`. Hình vẽ ở `figures/` (SVG; bản PNG để chèn vào Word/slide).
+> Bản nháp. Chương này trình bày vì sao hệ thống được thiết kế như vậy; cách cài đặt nằm ở Chương 4, kết quả kiểm chứng ở Chương 5. Nguồn: `docs/architecture.md`. Hình vẽ ở `figures/` (SVG; bản PNG để chèn vào Word/slide).
 
 ## 3.1. Phân tích bài toán
 
