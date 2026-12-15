@@ -121,7 +121,7 @@ Policy 2 dùng `imageReferences: ["*"]` nên cũng xác minh image ngoài ECR: v
 
 ### Thời gian CI (17–26/11/2026)
 
-Nguồn: `scripts/ci-metrics.sh` (đã mở rộng cho job `publish`), dữ liệu `evidence/ci-metrics/ci-metrics-20261126.txt` (bản 18/11: `ci-metrics-20261118.txt`). Chỉ tính job thành công. Độ phân giải 1 giây (timestamp của GitHub).
+Nguồn: `scripts/ci-metrics.sh` (đã mở rộng cho job `publish`), dữ liệu `evidence/ci-metrics/ci-metrics-20261126.txt`. Chỉ tính job thành công. Độ phân giải 1 giây (timestamp của GitHub).
 
 | Job / bước | n | min (s) | trung bình (s) | max (s) |
 |---|---|---|---|---|
