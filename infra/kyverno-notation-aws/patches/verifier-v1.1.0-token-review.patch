@@ -1,0 +1,57 @@
+diff -ru orig/verifier/client.go new/verifier/client.go
+--- orig/verifier/client.go	2026-11-26 15:02:53.646769961 +0700
++++ new/verifier/client.go	2026-11-26 15:03:12.326257394 +0700
+@@ -5,6 +5,7 @@
+ 	"encoding/json"
+ 	"io"
+ 	"net/http"
++	"os"
+ 	"reflect"
+ 	"strings"
+ 	"time"
+@@ -161,7 +162,8 @@
+ 
+ 		tr := authv1.TokenReview{
+ 			Spec: authv1.TokenReviewSpec{
+-				Token: reqToken,
++				Token:     reqToken,
++				Audiences: tokenReviewAudiences(),
+ 			},
+ 		}
+ 
+@@ -173,12 +175,12 @@
+ 		}
+ 
+ 		if !result.Status.Authenticated || !v.isAllowed(result.Status.User.Username) {
+-			v.logger.Infof("Token is not authorized %+v", *result)
++			v.logger.Infof("Token is not authorized: user=%q authenticated=%v error=%q", result.Status.User.Username, result.Status.Authenticated, result.Status.Error)
+ 			http.Error(w, "Token is not authorized", http.StatusNotAcceptable)
+ 			return
+ 		}
+ 
+-		v.logger.Infof("Token is authorized %+v", *result)
++		v.logger.Infof("Token is authorized: user=%q", result.Status.User.Username)
+ 	}
+ 
+ 	var requestData types.RequestData
+@@ -260,3 +262,20 @@
+ 
+ 	return false
+ }
++
++// tokenReviewAudiences – bản vá cục bộ (đồ án devsecops, p2): Kyverno 1.19 gọi service bằng token
++// có audience riêng (kyverno-svc.kyverno.io); TokenReview không khai báo audience đó sẽ bị API server từ chối.
++// Danh sách audience lấy từ biến môi trường TOKEN_REVIEW_AUDIENCES (phân tách bằng dấu phẩy); rỗng = như upstream.
++func tokenReviewAudiences() []string {
++	v := strings.TrimSpace(os.Getenv("TOKEN_REVIEW_AUDIENCES"))
++	if v == "" {
++		return nil
++	}
++	var out []string
++	for _, a := range strings.Split(v, ",") {
++		if a = strings.TrimSpace(a); a != "" {
++			out = append(out, a)
++		}
++	}
++	return out
++}
