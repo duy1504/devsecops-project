@@ -9,6 +9,8 @@ kubeconfig
 *token*
 # Ngoại lệ: mã nguồn podinfo upstream có file token.go/token_test.go/token.proto (không phải secret; Gitleaks vẫn quét)
 !app/**/*token*
+# Ngoại lệ: bản vá mã nguồn extension (TokenReview audience), không chứa token; scripts/build-notation-ext.sh cần file này
+!infra/kyverno-notation-aws/patches/*.patch
 
 # Artifact sinh ra khi build/scan/phát hành (lưu ở GitHub artifact, không lưu trong Git)
 *.tar
