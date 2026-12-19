@@ -51,3 +51,5 @@ scripts/                    dựng, triển khai, kiểm thử, đo đạc
 ```
 
 Workload mẫu là [podinfo](https://github.com/stefanprodan/podinfo) (Apache-2.0), nguồn gốc ghi trong [`docs/upstream.md`](docs/upstream.md).
+
+Pipeline check: 2026-12-19
